@@ -1,7 +1,7 @@
 {
   "meta": {
     "home": {
-      "title": "Ziba's - Enjoy your Ziba's at any moment",
+      "title": "Ziba's | Potato chips – Vibe without a filter",
       "description": "Your favorite potato chip flakes come with naturally authentic flavors for all tastes."
     },
     "contact": {
@@ -93,12 +93,12 @@
     {
       "id": "recipes",
       "text": "Recipes",
-      "href": "/en/recipes"
+      "href": "/en/recipes/"
     },
     {
       "id": "contact",
       "text": "Contact",
-      "href": "/en/contact"
+      "href": "/en/contact/"
     }
    
   ],
@@ -155,12 +155,12 @@
   "messagetop":[
     {
       "id":"1",
-      "title":"😏 A movie without a snack? That doesn't exist. Ziba's to the rescue 🍿",
+      "title":"🎄 Silent night, extra laughs, and Ziba's for everyone else! Vibing with no filter.",
       "link":""
     },
     {
       "id":"2",
-      "title":"🔥 The craving hit unexpectedly… and Ziba's never disappoints 👊",
+      "title":"😏 A movie without a snack? That doesn't exist. Ziba's to the rescue 🍿",
       "link":""
     }
   ],
