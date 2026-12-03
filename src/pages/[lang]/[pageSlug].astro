@@ -1,6 +1,7 @@
 ---
 // src/pages/[lang]/[pageSlug].astro
 import { routesConfig, findRouteBySlug } from '../../config/routes';
+import { recipesOr } from '../../services/api/catalog';
 import { setLocale, t, type Locale } from '../../i18n/i18n';
 import MainLayout from '../../layouts/MainLayout.astro';
 import RecipeDetail from '../../views/Recipes/Detail/index.astro';
@@ -51,7 +52,7 @@ if (Astro.url.pathname.split('/').filter(Boolean).length === 3) {
   if (isRecipesRoute) {
     try {
       // Cargar datos de recetas directamente
-      const allRecipes = t('items', { namespace: 'recipes', locale: langCode as Locale }) || [];
+      const allRecipes = await recipesOr(langCode);
       
       const recipe = allRecipes.find((r: any) => r.id === detailId);
       

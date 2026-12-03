@@ -1,4 +1,5 @@
 ---
+import { menuOr } from '../../../services/api/catalog';
 import LanguageSwitcher from '../../i18n/LanguageSwitcher.astro';
 import LocalizedImage from '../LazyImage.astro';
 import { t, type Locale } from '../../../i18n/i18n';
@@ -15,7 +16,7 @@ const { currentLang, headerColorConfig } = Astro.props;
 
 // Obtener los datos de social media y menú desde las traducciones
 const socialMedia = t('social_media', { namespace: 'common', locale: currentLang }) as any;
-const menuItems = t('menu_items', { namespace: 'common', locale: currentLang }) as any[];
+const menuItems = await menuOr(currentLang, t('menu_items', { namespace: 'common', locale: currentLang }) as any[]);
 
 // Traducciones
 const openMenuLabel = t('menu_labels.open_main_menu', { namespace: 'common', locale: currentLang }) || 'Open main menu';

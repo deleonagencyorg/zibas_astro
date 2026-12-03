@@ -6,6 +6,7 @@ import { fade } from 'astro:transitions';
 
 interface Props {
   preview?: string;
+  previewMobile?: string;
   image: string;
   title: string;
   id: string;
@@ -19,6 +20,7 @@ interface Props {
 
 const { 
   preview,
+  previewMobile,
   image, 
   title, 
   id,
@@ -39,10 +41,17 @@ const viewBlogText = currentLang === 'es' ? 'Leer más' : 'Read more';
     <img 
       src={preview || image || 'https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas_1920x1080.webp'} 
       alt={title} 
-      class="absolute inset-0 w-full h-full object-cover transform transition-transform duration-500 ease-out group-hover:scale-105" 
+      class="absolute inset-0 hidden md:block w-full h-full object-cover transform transition-transform duration-500 ease-out group-hover:scale-105" 
       loading="lazy" 
       onerror="this.onerror=null;this.src='https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas_1920x1080.webp'"
       transition:name={`blog-image-${id}`}
+    />
+    <img 
+      src={previewMobile || preview || image || 'https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas_1920x1080.webp'} 
+      alt={title} 
+      class="absolute inset-0 md:hidden w-full h-full object-cover transform transition-transform duration-500 ease-out group-hover:scale-105" 
+      loading="lazy" 
+      onerror="this.onerror=null;this.src='https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas_1920x1080.webp'"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/60 via-50% to-transparent"></div>
     <div class="absolute inset-x-0 bottom-0 p-3 z-10 flex flex-col gap-2">

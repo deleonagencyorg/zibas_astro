@@ -1,9 +1,10 @@
 ---
+import { productsOr } from '../../services/api/catalog';
 import { t, getLocale } from '../../i18n/i18n';
 import ProductsCarousel from '../../components/common/ProductsCarousel/index.astro';
 
 const currentLang = getLocale();
-const products = t('items', { namespace: 'products', locale: currentLang }) || [];
+const products = await productsOr(currentLang);
 const brandsAssets = t('', { namespace: 'brands', locale: currentLang }) || {};
 ---
 <section id="products" class="w-full py-4 bg-blue pt-16 pb-16" style="overflow: visible;">

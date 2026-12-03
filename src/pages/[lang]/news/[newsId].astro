@@ -1,23 +1,19 @@
 ---
-// src/pages/[lang]/news/[newsId].astro
-import { t, setLocale, type Locale } from '../../../i18n/i18n';
+import { newsOr } from '../../../services/api/catalog';
+import { setLocale, type Locale } from '../../../i18n/i18n';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import BlogDetail from '../../../views/Blog/Detail/index.astro';
 
-export function getStaticPaths() {
-  // Obtener todos los idiomas y noticias disponibles
-  const locales = ['en'];
+export async function getStaticPaths() {
+  const locales = ['en'] as const;
   const paths = [];
 
   for (const locale of locales) {
-    // Obtener noticias para este idioma
-    const blogPosts = t('items', { namespace: 'news', locale: locale as Locale }) || [];
-    
-    // Para cada noticia, crear una ruta
-    for (const blogPost of blogPosts) {
+    const allBlogPosts = await newsOr(locale);
+    for (const blogPost of allBlogPosts) {
       paths.push({
-        params: { lang: locale, newsId: blogPost.id },
-        props: { blogPost, currentLang: locale as Locale }
+        params: { lang: locale, newsId: blogPost.slug || blogPost.id },
+        props: { blogPost, currentLang: locale as Locale, allBlogPosts },
       });
     }
   }
@@ -25,14 +21,11 @@ export function getStaticPaths() {
   return paths;
 }
 
-const { blogPost, currentLang } = Astro.props;
-const { lang, newsId } = Astro.params;
+const { blogPost, currentLang, allBlogPosts } = Astro.props;
 
-// Establecer el idioma para las traducciones
 setLocale(currentLang);
-
 ---
 
-<MainLayout title={blogPost.title}>
-  <BlogDetail blogPost={blogPost} currentLang={currentLang} />
+<MainLayout title={blogPost.title} description={blogPost.summary || ''}>
+  <BlogDetail blogPost={blogPost} currentLang={currentLang} allBlogPosts={allBlogPosts} />
 </MainLayout>

@@ -1,11 +1,11 @@
 ---
+import { footerLabels, socialOf } from '../../../services/api/catalog';
 // src/components/common/Footer/index.astro
 import { t, type Locale } from '../../../i18n/i18n';
 import { logos } from '../../../config/assets';
 import './styles.css';
 import Skeleton from './Skeleton.astro';
 import LazyImage from '../LazyImage.astro';
-import { span } from 'framer-motion/m';
 
 export interface Props {
   currentLang: Locale;
@@ -13,31 +13,21 @@ export interface Props {
 }
 
 const { currentLang, loading = false } = Astro.props;
+const cmsFooter = await footerLabels(currentLang);
+const socialLinks = (await socialOf(currentLang)).filter((link) => Boolean(link.url));
+const pick = (remote, local) => (remote && String(remote).trim()) || local || '';
 
 // Obtener textos del footer desde los archivos de traducción
-const mainText = t('footer.main_text', { namespace: 'common', locale: currentLang });
-const description = t('footer.description', { namespace: 'common', locale: currentLang });
-const followUs = t('footer.follow_us', { namespace: 'common', locale: currentLang });
-const contactUs = t('footer.contact_us', { namespace: 'common', locale: currentLang });
-const choose = t('footer.choose', { namespace: 'common', locale: currentLang });
-const instagramText = t('footer.instagram_text', { namespace: 'common', locale: currentLang });
-const facebookText = t('footer.facebook_text', { namespace: 'common', locale: currentLang });
-const copyrightText = t('footer.copyright', { namespace: 'common', locale: currentLang });
+const mainText = pick(cmsFooter.mainText, t('footer.main_text', { namespace: 'common', locale: currentLang }));
+const description = pick(cmsFooter.description, t('footer.description', { namespace: 'common', locale: currentLang }));
+const followUs = pick(cmsFooter.followUs, t('footer.follow_us', { namespace: 'common', locale: currentLang }));
+const contactUs = pick(cmsFooter.contactUs, t('footer.contact_us', { namespace: 'common', locale: currentLang }));
+const choose = pick(cmsFooter.choose, t('footer.choose', { namespace: 'common', locale: currentLang }));
 
 // Contact page URL and button label
 const contactSlug = currentLang === 'es' ? 'contacto' : 'contact';
 const contactHref = `/${currentLang}/${contactSlug}`;
 const sendMessageText = currentLang === 'es' ? 'Enviar un mensaje' : 'Send a message';
-
-
-// Social media URLs
-const instagramUrl = t('social_media.instagram.url', { namespace: 'common', locale: currentLang });
-const facebookUrl = t('social_media.facebook.url', { namespace: 'common', locale: currentLang });
-const instagramIconUrl = t('social_media.instagram.iconUrl', { namespace: 'common', locale: currentLang });
-const facebookIconUrl = t('social_media.facebook.iconUrl', { namespace: 'common', locale: currentLang });
-
-// Obtener el logo específico de Zibas desde brands.json
-const zibasLogo = 'https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-logo-3.webp';
 ---
 
 {loading ? (
@@ -71,39 +61,25 @@ const zibasLogo = 'https://snack.yummiespromociones.com/SnacksyummiesAssets/ziba
             <h3 class="font-title text-base md:text-xl font-bold mb-2 md:mb-3">
               {followUs}
             </h3>
-            <div class="flex flex-col space-y-1">
-              <div>
-                <a 
-                href={instagramUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="font-sans text-sm md:text-base hover:underline transition-all duration-200 hover:opacity-80 flex items-center justify-center lg:justify-end space-x-2"
-              >                
-                <LazyImage 
-                  src={instagramIconUrl} 
-                  alt={instagramText} 
-                    class="h-6 md:h-2 lg:h-8 w-auto"
-                    color="white"
-                />
-                <span>{instagramText}</span>
-              </a>
-              </div>
-              <div class="flex items-center justify-start space-x-2">
-              <a 
-                href={facebookUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="font-sans text-sm md:text-base hover:underline transition-all duration-200 hover:opacity-80 flex items-center justify-center lg:justify-end space-x-2"
-              >
-                <LazyImage 
-                  src={facebookIconUrl} 
-                  alt={facebookText} 
-                  color="white"
-                  class="h-6 md:h-2 lg:h-8 w-auto"
-                />
-                <span>{facebookText}</span>
-              </a>
-              </div>
+            <div class="social-links flex flex-col space-y-1">
+              {socialLinks.map((link) => (
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-sans text-sm md:text-base hover:underline transition-all duration-200 hover:opacity-80 flex items-center justify-center lg:justify-end space-x-2"
+                >
+                  {link.iconUrl && (
+                    <LazyImage
+                      src={link.iconUrl}
+                      alt={link.alt || link.name}
+                      class="h-6 md:h-7 lg:h-8 w-auto"
+                      color="white"
+                    />
+                  )}
+                  <span>{link.name}</span>
+                </a>
+              ))}
             </div>
           </div>
 

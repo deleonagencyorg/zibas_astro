@@ -1,4 +1,5 @@
 ---
+import { productsOr, stockistsOr } from '../../../services/api/catalog';
 // src/views/Products/Detail/index.astro
 import { t } from '../../../i18n/i18n';
 import type { Locale } from '../../../i18n/i18n';
@@ -47,8 +48,8 @@ const { currentLang, productId } = Astro.props;
 
 // Obtener datos desde traducciones
 const productsAssets = t('home', { namespace: 'products', locale: currentLang }) || {};
-const products = t('items', { namespace: 'products', locale: currentLang as Locale }) || [];
-const stockists = t('stockist', { namespace: 'products', locale: currentLang as Locale }) || [];
+const products = await productsOr(currentLang);
+const stockists = await stockistsOr(currentLang, t('stockist', { namespace: 'products', locale: currentLang as Locale }) || []);
 const product = products.find((item: Product) => item.id === productId);
 const brandsAssets = t('', { namespace: 'brands', locale: currentLang }) || {};
 const newsAssets =  t('', { namespace: 'news', locale: currentLang }) || {};
@@ -78,13 +79,12 @@ const safeProduct: Product = {
 };
 
 // Nutrition data
-const detailPage = t('detailPage', { namespace: 'products', locale: currentLang as Locale }) || {};
-const nutrition = (product as any)?.nutrition || (detailPage as any)?.nutrition || null;
+const nutrition = (product as any)?.nutrition ?? null;
 console.log('>>> producto:', product?.id);
 console.log('>>> nutrition:', JSON.stringify(nutrition));
 
 // Obtener todos los productos como un array
-const productsData = t('items', { locale: currentLang, namespace: 'products' }) || [];
+const productsData = await productsOr(currentLang);
 const allProductsArray = Array.isArray(productsData) ? productsData : [];
 
 // Filtrar productos relacionados - simplificado para evitar errores
