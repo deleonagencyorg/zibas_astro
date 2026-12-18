@@ -5,6 +5,7 @@ import { logos } from '../../../config/assets';
 import './styles.css';
 import Skeleton from './Skeleton.astro';
 import LazyImage from '../LazyImage.astro';
+import Flag from './Flag.astro';
 import { span } from 'framer-motion/m';
 
 export interface Props {
@@ -142,32 +143,32 @@ const zibasLogo = 'https://snack.yummiespromociones.com/SnacksyummiesAssets/ziba
           <div class="footer-phones-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3 md:gap-4 justify-items-center text-[11px] sm:text-sm md:text-base">
             <!-- Guatemala -->
             <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <img src="https://snack.yummiespromociones.com/SnacksyummiesAssets/gt.webp" alt="Guatemala" class="w-4 h-4 md:w-5 md:h-4 shrink-0 object-contain">
+              <Flag code="gt" label="Guatemala" />
               <span>(+502) 2502-7050</span>
             </div>
             <!-- El Salvador -->
             <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <img src="https://snack.yummiespromociones.com/SnacksyummiesAssets/sv.webp" alt="El Salvador" class="w-4 h-4 md:w-5 md:h-4 shrink-0 object-contain">
+              <Flag code="sv" label="El Salvador" />
               <span>(+503) 2510-8300</span>
             </div>
             <!-- Costa Rica -->
             <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <img src="https://snack.yummiespromociones.com/SnacksyummiesAssets/cr.webp" alt="Costa Rica" class="w-4 h-4 md:w-5 md:h-4 shrink-0 object-contain">
+              <Flag code="cr" label="Costa Rica" />
               <span>(+506) 2271-0665</span>
             </div>
             <!-- República Dominicana -->
             <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <img src="https://snack.yummiespromociones.com/SnacksyummiesAssets/do.webp" alt="República Dominicana" class="w-4 h-4 md:w-5 md:h-4 shrink-0 object-contain">
+              <Flag code="do" label="República Dominicana" />
               <span>(+001) 809-2731042</span>
             </div>
             <!-- Nicaragua -->
             <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <img src="https://snack.yummiespromociones.com/SnacksyummiesAssets/ni.webp" alt="Nicaragua" class="w-4 h-4 md:w-5 md:h-4 shrink-0 object-contain">
+              <Flag code="ni" label="Nicaragua" />
               <span>(+505) 2255-7480</span>
             </div>
             <!-- Honduras -->
             <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <img src="https://snack.yummiespromociones.com/SnacksyummiesAssets/hn.webp" alt="Honduras" class="w-4 h-4 md:w-5 md:h-4 shrink-0 object-contain">
+              <Flag code="hn" label="Honduras" />
               <span>(+504) 2275-3370</span>
             </div>
           </div>
