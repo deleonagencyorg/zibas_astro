@@ -1,4 +1,5 @@
 ---
+import { recipesOr } from '../../../services/api/catalog';
 // src/views/Recipes/Detail/index.astro
 import { getLocale } from '../../../i18n/i18n';
 import './styles.css';
@@ -27,16 +28,7 @@ interface RecipeItem {
 
 const { currentLang, recipeId } = Astro.props;
 
-// Import all recipe files with static glob and filter by language
-const recipeModules = import.meta.glob<{ default: RecipeItem }>("../../../locales/*/recipes/*.json");
-const allRecipes: RecipeItem[] = [];
-for (const path in recipeModules) {
-  const lang = path.split('/') [4];
-  if (lang === currentLang) {
-    const mod = await recipeModules[path]();
-    allRecipes.push(mod.default);
-  }
-}
+const allRecipes = await recipesOr(currentLang);
 
 // Find current recipe
 const recipe = allRecipes.find((item: RecipeItem) => item.id === recipeId);

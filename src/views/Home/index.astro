@@ -15,6 +15,9 @@ import './styles.css';
 
 // i18n and Data Imports
 import { t, getLocale } from '../../i18n/i18n';
+import { bannersOr, newsOr, productsOr } from '../../services/api/catalog';
+import { splitNewsSections } from '../../services/api/news';
+import { getGalleryImages } from '../../services/api/gallery';
 import { InstagramEmbed } from 'react-social-media-embed';
 
 
@@ -29,57 +32,19 @@ const { loading = false } = Astro.props;
 const currentLang = getLocale();
 const homeAssets = t('home', { namespace: 'common', locale: currentLang }) || {};
 const recipesAssets = t('', { namespace: 'recipes', locale: currentLang }) || {};
-const galleryAssets = t('', { namespace: 'gallery', locale: currentLang }) || {};
+const galleryImages = await getGalleryImages(currentLang);
+const galleryTitle = t('title', { namespace: 'gallery', locale: currentLang }) || '';
 const aboutAssets = t('', { namespace: 'aboutus', locale: currentLang }) || {};
 const brandsAssets = t('', { namespace: 'brands', locale: currentLang }) || {};
 const newsAssets =  t('', { namespace: 'news', locale: currentLang }) || {};
-const products = t('items', { namespace: 'products', locale: currentLang }) || [];
-const brandsList = brandsAssets.brands || [];
-const zibasBrand = brandsList.find((brand: any) => brand.id === 'zibas');
-const zibasProducts = zibasBrand?.products || [];
+const products = await productsOr(currentLang);
+const showProducts = Array.isArray(products) && products.length > 0;
 
-const commonAssets = t('assets.slider', { namespace: 'common', locale: currentLang }) || [];
-const slides = Array.isArray(commonAssets)
-  ? commonAssets
-    .filter(asset => asset && typeof asset === 'object' && asset.desktop && asset.mobile)
-    .map(asset => ({
-      desktop: asset.desktop,
-      mobile: asset.mobile,
-      alt: asset.alt || "Ziba's",
-      type: asset.type || '',
-      preview: asset.preview || '',
-      title: asset.title || '',
-      subtitle: asset.description || '',
-      link: asset.url || asset.link || ''
-    }))
-  : [];
+const slides = await bannersOr(currentLang);
 
-// Load latest blog posts by current language from markdown
-const blogModules = import.meta.glob('../../locales/*/blog/*.md');
-let latestBlogPosts: Array<{ id: string; slug: string; title: string; preview?: string; image?: string; published_date?: string; }>= [];
-for (const path in blogModules) {
-  const lang = path.split('/')[3];
-  if (lang === currentLang) {
-    const mod: any = await blogModules[path]();
-    const fm = mod.frontmatter || {};
-    if (fm && fm.id && fm.slug && fm.title) {
-      latestBlogPosts.push({
-        id: String(fm.id),
-        slug: String(fm.slug),
-        title: String(fm.title),
-        preview: fm.preview ? String(fm.preview) : '',
-        image: fm.preview ? String(fm.preview) : (fm.image ? String(fm.image) : '/images/blog/placeholder.jpg'),
-        published_date: fm.published_date ? String(fm.published_date) : ''
-      });
-    }
-  }
-}
-function toDate(s?: string){
-  if(!s) return 0; 
-  if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)){ const [d,m,y]=s.split('/').map(Number); return new Date(y,(m||1)-1,d||1).getTime(); }
-  const t=Date.parse(s); return isNaN(t)?0:t;
-}
-latestBlogPosts = latestBlogPosts.sort((a,b)=> toDate(b.published_date)-toDate(a.published_date)).slice(0,5);
+const allNewsPosts = await newsOr(currentLang);
+const { top: topNewsPosts, featured: featuredNewsPosts } = splitNewsSections(allNewsPosts);
+const hasNewsContent = topNewsPosts.length > 0 || featuredNewsPosts.length > 0;
 const noNewsText = currentLang==='es' ? 'No se encuentra novedades aún para mostrar' : 'There are no updates to show yet';
 const topNewsLabel = currentLang==='es' ? 'NOTICIAS MÁS IMPORTANTES' : 'TOP NEWS';
 const featuredLabel = currentLang==='es' ? 'DESTACADOS' : 'FEATURED';
@@ -104,7 +69,7 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
     </div>
     
     <!-- Sección de Productos Zibas -->
-    {zibasProducts.length > 0 && (
+    {showProducts && (
       <section id="products" class="w-full py-4 bg-blue pt-16">
         <div class="container mx-auto px-4">
           {brandsAssets.home?.title && (
@@ -158,11 +123,11 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
     <!-- Sección Gallery -->
     <section id="gallery" class="bg-pink w-full py-12" >
       <div class="container mx-auto px-4">
-        {Array.isArray(galleryAssets.images) && galleryAssets.images.length > 0 && (
+        {galleryImages.length > 0 && (
           <MasonryGallery 
-            items={galleryAssets.images}
+            items={galleryImages}
             columns={3}
-            title={galleryAssets.title}
+            title={galleryTitle}
             className=""
             client:load
           />
@@ -176,7 +141,7 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
     <!-- Sección News -->
 <section id="news" class="bg-yellow w-full py-12" transition:animate="slide">
   <div class="container mx-auto px-4">
-    {newsAssets.home.title && (
+    {newsAssets.home?.title && (
       <div class="text-center mb-16 relative z-20 overflow-hidden">
         <div class="absolute left-0 top-0 w-[100%] h-[100%] -z-10 pointer-events-none -ml-[250px]">
           <PixelGrid
@@ -189,13 +154,13 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
         </div>
         
         <h2 class="text-3xl md:text-4xl italic font-bold mb-4 text-brown relative z-10">
-          {newsAssets.home.title}
+          {newsAssets.home?.title}
         </h2>
         
-        {newsAssets.home.subtitle && (
+        {newsAssets.home?.subtitle && (
           <>
             <h2 class="text-6xl md:text-9xl italic font-bold mb-4 text-brown relative z-10 flex items-center justify-center">
-              <span class="font-title pl-2 relative z-10">{newsAssets.home.subtitle}</span>
+              <span class="font-title pl-2 relative z-10">{newsAssets.home?.subtitle}</span>
             </h2>
             <br />
              <div class="m-2 pb-10">
@@ -217,7 +182,7 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
       </div>
     )}
 
- {latestBlogPosts.length === 0 ? (
+ {!hasNewsContent ? (
       <div class="max-w-5xl mx-auto text-center py-12">
         <p class="text-brown text-lg md:text-xl font-semibold">{noNewsText}</p> 
       </div>
@@ -234,14 +199,14 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
             <div class="md:hidden relative" data-news-carousel>
               <div class="overflow-hidden rounded-[1.5rem]">
                 <div class="flex transition-transform duration-300" data-news-track>
-                  {latestBlogPosts.slice(0,3).map((post, i) => (
+                  {topNewsPosts.map((post) => (
                     <a
                       href={`/${currentLang}/blog/${post.slug || post.id}`}
                       class="block group relative overflow-hidden flex-shrink-0 w-full bg-black/10"
                       style="aspect-ratio: 3/4;"
                     >
                       <img
-                        src={post.image || '/images/blog/placeholder.jpg'}
+                        src={post.image || post.preview || '/images/blog/placeholder.jpg'}
                         alt={post.title}
                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                         loading="lazy"
@@ -274,14 +239,14 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
 
             <!-- Desktop grid -->
             <div class="hidden md:grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {latestBlogPosts.slice(0,3).map((post) => (
+              {topNewsPosts.map((post) => (
                 <a
                   href={`/${currentLang}/blog/${post.slug || post.id}`}
                   class="block group relative overflow-hidden rounded-[1.5rem] bg-black/10"
                   style="aspect-ratio: 3/4;"
                 >
                   <img
-                    src={post.image || '/images/blog/placeholder.jpg'}
+                    src={post.image || post.preview || '/images/blog/placeholder.jpg'}
                     alt={post.title}
                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     loading="lazy"
@@ -318,13 +283,13 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
                 </a>
 
                 <div class="grid grid-cols-1 gap-4">
-                  {latestBlogPosts.slice(3,5).map((post) => (
+                  {featuredNewsPosts.map((post) => (
                     <a
                       href={`/${currentLang}/blog/${post.slug || post.id}`}
                       class="flex items-center gap-4 rounded-[1.25rem] bg-white/35 hover:bg-white/50 transition-colors p-3"
                     >
                       <img
-                        src={post.image || '/images/blog/placeholder.jpg'}
+                        src={post.image || post.preview || '/images/blog/placeholder.jpg'}
                         alt={post.title}
                         class="w-20 h-20 object-cover rounded-[1rem] flex-shrink-0"
                         loading="lazy"

@@ -1,4 +1,5 @@
 ---
+import { recipesOr } from '../../services/api/catalog';
 // src/views/Recipes/index.astro
 import { getLocale } from '../../i18n/i18n';
 import './styles.css';
@@ -17,22 +18,14 @@ interface Recipe {
   video?: string;
   date?: string;
   'preview-image'?: string;
+  difficulty?: string;
+  servings?: number;
+  people?: string | number;
 }
 
 const currentLang = getLocale();
 
-// Get all recipe files with correct Vite glob typing
-const recipeModules = import.meta.glob<{default: Recipe}>('../../locales/*/recipes/*.json');
-const allRecipes: Recipe[] = [];
-
-// Process each file
-for (const path in recipeModules) {
-  const lang = path.split('/')[3]; // Extract language from path
-  if (lang === currentLang) {
-    const module = await recipeModules[path]();
-    allRecipes.push(module.default);
-  }
-}
+const allRecipes = await recipesOr(currentLang);
 
 // Ordenar por fecha descendente (más nuevas primero)
 allRecipes.sort((a, b) => {
@@ -124,8 +117,10 @@ function normalizeType(r: Recipe): string {
               image={recipe.image || '/images/recipes/placeholder.jpg'}
               previewImage={recipe['preview-image']}
               title={recipe.title}
-              time={`${recipe.preparation_time}MIN`}
+              time={recipe.preparation_time ? `${recipe.preparation_time}MIN` : ''}
               id={recipe.id}
+              difficulty={recipe.difficulty || ''}
+              servings={recipe.servings || 0}
               textColor="text-white"
               iconColor="text-white"
               video={recipe.video}

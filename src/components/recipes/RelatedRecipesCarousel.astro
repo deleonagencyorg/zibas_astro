@@ -44,8 +44,10 @@ const sortedItems = [...items].sort((a, b) => {
               <RecipeCard
                 image={recipe.image || '/images/recipes/placeholder.jpg'}
                 title={recipe.title}
-                time={`${recipe.preparation_time}MIN`}
+                time={recipe.preparation_time ? `${recipe.preparation_time}MIN` : ''}
                 id={recipe.id}
+                difficulty={recipe.difficulty || ''}
+                servings={recipe.servings || 0}
                 textColor="text-white"
                 iconColor="text-white"
                 video={recipe.video}
@@ -72,8 +74,10 @@ const sortedItems = [...items].sort((a, b) => {
               <RecipeCard
                 image={recipe.image || '/images/recipes/placeholder.jpg'}
                 title={recipe.title}
-                time={`${recipe.preparation_time}MIN`}
+                time={recipe.preparation_time ? `${recipe.preparation_time}MIN` : ''}
                 id={recipe.id}
+                difficulty={recipe.difficulty || ''}
+                servings={recipe.servings || 0}
                 textColor="text-white"
                 iconColor="text-white"
                 video={recipe.video}

@@ -9,64 +9,33 @@ import PixelGrid from '../../components/atoms/PixelGrid.astro';
 import Breadcrumb from '../../components/common/Breadcrumb/Breadcrumb.astro';
 import NewsCarousel from '../../components/blog/NewsCarousel.astro';
 import { getCategoryName } from '../../i18n/categories';
+import { splitNewsSections, type BlogPost } from '../../services/api/news';
 
-export interface Props { currentLang: Locale }
-
-interface BlogPostFrontmatter {
-  id: string;
-  slug: string;
-  title: string;
-  summary?: string;
-  preview?: string;
-  image?: string;
-  published_date?: string;
-  category?: string;
+export interface Props {
+  currentLang: Locale;
+  blogPosts?: BlogPost[];
 }
 
-const { currentLang } = Astro.props;
+const BLOG_PREVIEW_PLACEHOLDER = '/images/blog/placeholder.jpg';
+
+const { currentLang, blogPosts = [] } = Astro.props;
 const pageTitle = currentLang === 'es' ? 'Noticias' : 'News';
 const pageDescription = currentLang === 'es' 
   ? 'Mantente al día con nuestras últimas noticias y artículos.' 
   : 'Stay updated with our latest news and articles.';
 
-const BLOG_PREVIEW_PLACEHOLDER = '/images/blog/placeholder.jpg';
-
-// Load markdown posts for the current language
-const mdModules = import.meta.glob('../../locales/*/blog/*.md');
-let allPosts: BlogPostFrontmatter[] = [];
-
-for (const path in mdModules) {
-  const lang = path.split('/')[3];
-  if (lang === currentLang) {
-    const mod: any = await mdModules[path]();
-    const fm = mod.frontmatter || {};
-    if (fm && fm.id && fm.slug && fm.title) {
-      allPosts.push({
-        id: String(fm.id),
-        slug: String(fm.slug),
-        title: String(fm.title),
-        summary: fm.summary ? String(fm.summary) : '',
-        preview: fm.preview ? String(fm.preview) : BLOG_PREVIEW_PLACEHOLDER,
-        image: fm.preview ? String(fm.preview) : BLOG_PREVIEW_PLACEHOLDER,
-        published_date: fm.published_date ? String(fm.published_date) : '',
-        category: fm.category ? String(fm.category).toLowerCase() : 'other'
-      });
-    }
-  }
-}
-
-// Sort by published_date desc (ISO or fallback)
-function toDate(s: string | undefined): number {
-  if (!s) return 0;
-  // normalize common formats dd/mm/yyyy or yyyy-mm-dd
-  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) {
-    const [d,m,y] = s.split('/').map(Number);
-    return new Date(y, (m||1)-1, d||1).getTime();
-  }
-  const t = Date.parse(s);
-  return isNaN(t) ? 0 : t;
-}
-allPosts = allPosts.sort((a,b) => toDate(b.published_date) - toDate(a.published_date));
+const allPosts = blogPosts.map((post) => ({
+  id: post.id,
+  slug: post.slug || post.id,
+  title: post.title,
+  summary: post.summary || '',
+  preview: post.preview || post.image || BLOG_PREVIEW_PLACEHOLDER,
+  image: post.image || post.preview || BLOG_PREVIEW_PLACEHOLDER,
+  imageMobile: post.imageMobile || post.preview || post.image || BLOG_PREVIEW_PLACEHOLDER,
+  published_date: post.published_date || '',
+  category: post.category ? String(post.category).toLowerCase() : 'other',
+  isFeatured: post.isFeatured === true,
+}));
 
 // Build dynamic categories set
 const categories = Array.from(new Set(allPosts.map(p => (p.category || 'other'))));
@@ -75,17 +44,11 @@ const filterLabels = currentLang === 'es'
   ? { all: 'TODAS' }
   : { all: 'ALL' };
 
-const noPostsText = currentLang === 'es'
-  ? 'No hay noticias disponibles en este momento.'
-  : 'No blog posts available at this time.';
-
 // Labels and splits for the two-column layout below
 const topNewsLabel = currentLang === 'es' ? 'NOTICIAS MÁS IMPORTANTES' : 'TOP NEWS';
 const featuredLabel = currentLang === 'es' ? 'DESTACADOS' : 'FEATURED';
-const firstFive = allPosts.slice(0, 5);
-const leftThree = firstFive.slice(0, 3);
-const rightTwo = firstFive.slice(3, 5);
-const restPosts = allPosts.slice(5);
+const { top: leftThree, featured: rightTwo } = splitNewsSections(allPosts);
+const hasSectionPosts = leftThree.length > 0 || rightTwo.length > 0;
 ---
 
 <MainLayout title={pageTitle} description={pageDescription} class="bg-primary">
@@ -122,7 +85,7 @@ const restPosts = allPosts.slice(5);
       </div>
 
       <!-- Two column: TOP NEWS + FEATURED -->
-      {firstFive.length > 0 && (
+      {hasSectionPosts && (
       <div class="max-w-6xl mx-auto">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 items-start">
 
@@ -142,7 +105,7 @@ const restPosts = allPosts.slice(5);
                   style="aspect-ratio: 3/4;"
                 >
                   <img
-                    src={post.image || '/images/blog/placeholder.jpg'}
+                    src={post.imageMobile || post.image || '/images/blog/placeholder.jpg'}
                     alt={post.title}
                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     loading="lazy"
@@ -212,7 +175,13 @@ const restPosts = allPosts.slice(5);
                     <img
                       src={post.image || '/images/blog/placeholder.jpg'}
                       alt={post.title}
-                      class="w-20 h-20 object-cover rounded-[1rem] flex-shrink-0"
+                      class="hidden md:block w-20 h-20 object-cover rounded-[1rem] flex-shrink-0"
+                      loading="lazy"
+                    />
+                    <img
+                      src={post.imageMobile || post.image || '/images/blog/placeholder.jpg'}
+                      alt={post.title}
+                      class="md:hidden w-20 h-20 object-cover rounded-[1rem] flex-shrink-0"
                       loading="lazy"
                     />
                     <div class="min-w-0">
