@@ -1,4 +1,5 @@
 ---
+import { getAllRecipes } from '../../services/api/recipes';
 import RecipeCardCarousel from './RecipeCardCarousel.astro';
 import { getLocale } from '../../i18n/i18n';
 
@@ -17,9 +18,16 @@ interface Recipe {
   categories_en?: string[];
   difficulty?: string;
   servings?: number;
+  people?: string | number;
   rating?: number;
   video?: string;
   date?: string;
+}
+
+function recipeServings(recipe: Recipe): number {
+  if (typeof recipe.servings === 'number' && recipe.servings > 0) return recipe.servings;
+  const match = String(recipe.people || '').match(/\d+/);
+  return match ? Number(match[0]) : 0;
 }
 
 // Define a type for the imported module
@@ -42,14 +50,7 @@ const {
 // If items provided, use them; otherwise load all by lang
 let recipeItems: Recipe[] = Array.isArray(items) ? items : [];
 if (!recipeItems.length) {
-  const recipeModules = import.meta.glob<RecipeModule>("../../locales/*/recipes/*.json");
-  for (const path in recipeModules) {
-    const lang = path.split('/')[3];
-    if (lang === currentLang) {
-      const mod = await recipeModules[path]();
-      recipeItems.push(mod.default);
-    }
-  }
+  recipeItems = (await getAllRecipes(currentLang)) as Recipe[];
 }
 
 // Ordenar por fecha descendente (más nuevas primero)
@@ -129,10 +130,10 @@ for (let i = 0; i < recipeItems.length; i += 1) {
                       image={recipe.image}
                       hoverImage={recipe.hover_image || recipe.image}
                       title={recipe.title}
-                      time={`${recipe.preparation_time}MIN`}
+                      time={recipe.preparation_time ? `${recipe.preparation_time}MIN` : ''}
                       id={recipe.id}
-                      difficulty={recipe.difficulty || '---'}
-                      servings={recipe.servings || 0}
+                      difficulty={recipe.difficulty || ''}
+                      servings={recipeServings(recipe)}
                       rating={recipe.rating || 0}
                       isMainCard={false}
                       video={recipe.video}
@@ -172,10 +173,10 @@ for (let i = 0; i < recipeItems.length; i += 1) {
                 image={recipe.image}
                 hoverImage={recipe.hover_image || recipe.image}
                 title={recipe.title}
-                time={`${recipe.preparation_time}MIN`}
+                time={recipe.preparation_time ? `${recipe.preparation_time}MIN` : ''}
                 id={recipe.id}
-                difficulty={recipe.difficulty || '---'}
-                servings={recipe.servings || 0}
+                difficulty={recipe.difficulty || ''}
+                servings={recipeServings(recipe)}
                 rating={recipe.rating || 0}
                 isMainCard={false}
                 video={recipe.video}

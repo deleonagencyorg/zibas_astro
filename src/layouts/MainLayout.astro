@@ -3,7 +3,7 @@ import GoogleTagManager from '../components/common/GoogleTagManager.astro';
 import Favicon from '../components/Favicon.astro';
 // import GoogleTagManager from './i18n/GoogleTagManager.astro';
 // import GoogleTagManagerNoScript from './i18n/GoogleTagManagerNoScript.astro';
-import { type Locale } from '../i18n/i18n'; // t is not used, Locale type might be needed
+import { getCurrentCommonTexts, type Locale } from '../i18n/i18n';
 import Header from '../components/common/Header/index.astro';
 import Footer from '../components/common/Footer/index.astro';
 import MobileMenu from '../components/common/MobileMenu/index.astro';
@@ -32,7 +32,8 @@ const { title, description, image, noindex = false, class: className, headerColo
 const pathSegments = Astro.url.pathname.split('/');
 const langFromUrl = pathSegments[1] as Locale;
 const validLocales: Locale[] = ['es', 'en'];
-const currentLang = validLocales.includes(langFromUrl) ? langFromUrl : 'es'; // Default to 'es'
+const currentLang = validLocales.includes(langFromUrl) ? langFromUrl : 'es';
+const commonTextsJson = JSON.stringify(getCurrentCommonTexts(currentLang)).replace(/</g, '\\u003c');
 // Obtener configuración de colores basada en la ruta actual
 const { pathname } = Astro.url;
 const headerColorConfig = getHeaderColors(pathname);
@@ -61,6 +62,12 @@ if (headerColors) {
 ---
 <html lang={currentLang}>
   <head>
+    <script is:inline define:vars={{ currentLang, commonTextsJson }}>
+      const parsedCommonTexts = JSON.parse(commonTextsJson);
+      window.__cmsCommonTexts ??= {};
+      window.__cmsCommonTexts[currentLang] = parsedCommonTexts;
+      window.__cmsCommonLocale = currentLang;
+    </script>
     <Favicon />
     <GoogleTagManager />
     

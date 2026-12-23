@@ -8,6 +8,7 @@ interface Item {
   title: string;
   preview?: string;
   image?: string;
+  imageMobile?: string;
   summary?: string;
   published_date?: string;
   category?: string;
@@ -85,7 +86,7 @@ const noContent = currentLang === 'es' ? 'No hay contenido disponible' : 'No con
 </style>
 <script>
   // @ts-check
-  /** @typedef {{id:string, slug:string, title:string, preview?:string, image?:string, summary?:string, published_date?:string, category?:string}} Item */
+  /** @typedef {{id:string, slug:string, title:string, preview?:string, image?:string, imageMobile?:string, summary?:string, published_date?:string, category?:string}} Item */
 
   /**
    * @param {string} text
@@ -138,7 +139,9 @@ const noContent = currentLang === 'es' ? 'No hay contenido disponible' : 'No con
         const slide = document.createElement('div');
         slide.className = 'w-full flex-shrink-0';
         const href = `/${lang}/blog/${item.slug || item.id}`;
-        const img = item.preview || item.image || fallbackImg;
+        const img = (window.matchMedia('(max-width: 767px)').matches
+          ? (item.imageMobile || item.preview || item.image)
+          : (item.preview || item.image)) || fallbackImg;
         const body = truncate(item.summary || '', 220);
         slide.innerHTML = `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center px-2 md:px-12 lg:px-16">

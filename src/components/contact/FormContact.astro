@@ -4,23 +4,21 @@ import { getLocale } from '../../i18n/i18n';
 import type { Locale } from '../../i18n/i18n';
 import SuccessModal from '../common/SuccessModal.astro';
 
-// Import locale files statically
-import contactEs from '../../locales/es/contact.json';
-import contactEn from '../../locales/en/contact.json';
-
 interface Props {
   currentLang?: Locale;
+  contactData?: any;
 }
 
-const { currentLang } = Astro.props;
+const { currentLang, contactData } = Astro.props;
 
-// Get current locale if not provided
 const locale = currentLang || getLocale(Astro.url);
 
-// Get contact data from locale
-const contact = locale === 'es' ? contactEs : contactEn;
+const form = contactData?.form;
+if (!form?.contactReason?.label) {
+  throw new Error('CMS contact form required');
+}
 
-// Get localized labels for fields not in contact.json
+// Get localized labels for fields not in CMS form config
 const countryLabel = locale === 'es' ? 'País' : 'Country';
 const departmentLabel = locale === 'es' ? 'Departamento/Estado' : 'Department/State';
 const cityLabel = locale === 'es' ? 'Ciudad' : 'City';
@@ -121,7 +119,7 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
 
 <div class="bg-[#F04F00] rounded-2xl p-4 sm:p-6 md:p-8" transition:name="contact-form">
   <h2 class="text-white text-center uppercase font-sans text-lg sm:text-xl md:text-2xl font-bold mb-4 md:mb-6">
-    {contact.form.title}
+    {form.title}
   </h2>
 
   <form class="space-y-4 md:space-y-6 shadow-md" id="contactForm">
@@ -130,7 +128,7 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
     <!-- Contact Reason Dropdown -->
     <div class="flex-1 min-w-0">
       <label class={labelClass}>
-        {contact.form.contactReason.label} *
+        {form.contactReason.label} *
       </label>
       <select 
         name="contactReason" 
@@ -197,13 +195,13 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
     <!-- Name -->
     <div class="flex-1 min-w-0">
       <label class={labelClass}>
-        {contact.form.fullName.label} *
+        {form.fullName.label} *
       </label>
       <input 
         type="text" 
         name="name" 
         required
-        placeholder={contact.form.fullName.placeholder}
+        placeholder={form.fullName.placeholder}
         class={inputClass}
       />
     </div>
@@ -214,13 +212,13 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
     <!-- Email -->
     <div class="flex-1 min-w-0">
       <label class={labelClass}>
-        {contact.form.email.label} *
+        {form.email.label} *
       </label>
       <input 
         type="email" 
         name="email" 
         required
-        placeholder={contact.form.email.placeholder}
+        placeholder={form.email.placeholder}
         class={inputClass}
       />
     </div>
@@ -228,12 +226,12 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
     <!-- Phone -->
     <div class="flex-1 min-w-0">
       <label class={labelClass}>
-        {contact.form.phone.label}
+        {form.phone.label}
       </label>
       <input 
         type="number" 
         name="phone" 
-        placeholder={contact.form.phone.placeholder}
+        placeholder={form.phone.placeholder}
         class={inputClass}
       />
     </div>
@@ -243,13 +241,13 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
   <div class="flex flex-col md:flex-row gap-4 md:gap-6">
     <div class="flex-1 min-w-0">
       <label class={labelClass}>
-        {contact.form.message.label} *
+        {form.message.label} *
       </label>
       <textarea 
         name="message" 
         required
         rows="4"
-        placeholder={contact.form.message.placeholder}
+        placeholder={form.message.placeholder}
         class={textareaClass}
       ></textarea>
     </div>
@@ -267,7 +265,7 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
       id="submitButton"
       class="w-full py-2.5 md:py-3 px-6 bg-[#fcb800] text-white rounded-xl uppercase font-bold text-base md:text-2xl hover:bg-primary-dark transition-all"
     >
-      {contact.form.submit}
+      {form.submit}
     </button>
   </div>
 </form>

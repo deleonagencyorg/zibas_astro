@@ -16,8 +16,11 @@ interface Props {
     title: string;
     content: string;
     image?: string;
+    imageMobile?: string;
     preview?: string;
-    videos?: string[]; 
+    videos?: string[];
+    gallery?: string[];
+    galleryMobile?: string[]; 
     author: string;
     published_date: string;
     schema?: Record<string, unknown>;
@@ -30,6 +33,7 @@ interface Props {
     summary: string;
     preview?: string;
     image: string;
+    imageMobile?: string;
     published_date: string;
   }>;
   isLoading?: boolean;
@@ -55,33 +59,39 @@ const videos = blogPost.videos || [];
 
 // Build media items array (main image + videos)
 interface MediaItem { type: 'image' | 'video'; src?: string; url?: string; youtubeId: string | null; thumb: string; }
-const mediaItems: MediaItem[] = [];
+const videoItems: MediaItem[] = videos.map((video) => {
+  const ytId = getYoutubeId(video.trim());
+  return {
+    type: 'video',
+    url: video,
+    src: undefined,
+    youtubeId: ytId,
+    thumb: ytId
+      ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`
+      : 'https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas_1920x1080.webp',
+  };
+});
 
-const bannerImage = blogPost.image?.trim();
-if (bannerImage) {
-  mediaItems.push({ 
-    type: 'image', 
-    src: bannerImage, 
-    url: undefined, 
-    youtubeId: null, 
-    thumb: bannerImage 
-  });
+function imageItems(urls: string[]): MediaItem[] {
+  return urls.filter(Boolean).map((src) => ({
+    type: 'image',
+    src,
+    url: undefined,
+    youtubeId: null,
+    thumb: src,
+  }));
 }
 
-for (const v of videos) {
-  const ytId = getYoutubeId(v.trim());
-  const thumb = ytId 
-    ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg` 
-    : "https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas_1920x1080.webp";
-  
-  mediaItems.push({ 
-    type: 'video', 
-    url: v, 
-    src: undefined, 
-    youtubeId: ytId, 
-    thumb 
-  });
-}
+const desktopUrls = blogPost.gallery?.length
+  ? blogPost.gallery
+  : [blogPost.image].filter((src): src is string => Boolean(src));
+const mobileUrls = blogPost.galleryMobile?.length
+  ? blogPost.galleryMobile
+  : blogPost.gallery?.length
+    ? blogPost.gallery
+    : [blogPost.imageMobile || blogPost.image].filter((src): src is string => Boolean(src));
+const desktopMedia = [...imageItems(desktopUrls), ...videoItems];
+const mobileMedia = [...imageItems(mobileUrls), ...videoItems];
 ---
 
 <div style="background-image: url('https://snack.yummiespromociones.com/SnacksyummiesAssets/bgcontactzibas.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;" class="pb-0 overflow-hidden">
@@ -102,12 +112,14 @@ for (const v of videos) {
         </div>
 
         <!-- Media Carousel -->
-        {mediaItems.length > 0 && (
+        {(desktopMedia.length > 0 || mobileMedia.length > 0) && (
           <div class="max-w-6xl mx-auto mb-8">
-            <MediaCarousel 
-              items={mediaItems} 
-              aspectRatio="16/9"
-            />
+            <div class="md:hidden">
+              <MediaCarousel items={mobileMedia} aspectRatio="16/9" />
+            </div>
+            <div class="hidden md:block">
+              <MediaCarousel items={desktopMedia} aspectRatio="16/9" />
+            </div>
           </div>
         )}
 
@@ -141,6 +153,7 @@ for (const v of videos) {
               {suggestedPosts.map((post) => (
                 <BlogCard 
                   preview={post.preview}
+                  previewMobile={post.imageMobile}
                   image={post.image}
                   title={post.title}
                   id={post.id}
