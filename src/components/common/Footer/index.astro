@@ -7,7 +7,6 @@ import './styles.css';
 import Skeleton from './Skeleton.astro';
 import LazyImage from '../LazyImage.astro';
 import Flag from './Flag.astro';
-import { span } from 'framer-motion/m';
 
 export interface Props {
   currentLang: Locale;
@@ -15,9 +14,19 @@ export interface Props {
 }
 
 const { currentLang, loading = false } = Astro.props;
-const cmsFooter = await footerLabels(currentLang);
-const socialLinks = (await socialOf(currentLang)).filter((link) => Boolean(link.url));
-const pick = (remote, local) => (remote && String(remote).trim()) || local || '';
+const [cmsFooter, socialMedia] = await Promise.all([
+  footerLabels(currentLang),
+  socialOf(currentLang),
+]);
+const socialLinks = socialMedia.filter((link) => Boolean(link.url));
+const pick = (remote?: string | null, local?: string | null) =>
+  (remote && remote.trim()) || (local && String(local).trim()) || '';
+const brandFromCms = (text: string) => text.match(/Ziba['’]s|Zibas/i)?.[0] || '';
+const withCurrentYear = (text: string) => {
+  if (!text) return '';
+  const year = String(new Date().getFullYear());
+  return text.replace(/\{year\}/gi, year).replace(/\b20\d{2}\b/, year);
+};
 
 // Obtener textos del footer desde los archivos de traducción
 const mainText = pick(cmsFooter.mainText, t('footer.main_text', { namespace: 'common', locale: currentLang }));
@@ -25,6 +34,9 @@ const description = pick(cmsFooter.description, t('footer.description', { namesp
 const followUs = pick(cmsFooter.followUs, t('footer.follow_us', { namespace: 'common', locale: currentLang }));
 const contactUs = pick(cmsFooter.contactUs, t('footer.contact_us', { namespace: 'common', locale: currentLang }));
 const choose = pick(cmsFooter.choose, t('footer.choose', { namespace: 'common', locale: currentLang }));
+const cmsCopyright = pick(cmsFooter.copyright, t('footer.copyright', { namespace: 'common', locale: currentLang }));
+const copyright = withCurrentYear(cmsCopyright);
+const cmsImageAlt = pick(brandFromCms(cmsCopyright || mainText), logos.principal.alt);
 
 // Contact page URL and button label
 const contactSlug = currentLang === 'es' ? 'contacto' : 'contact';
@@ -105,11 +117,11 @@ const sendMessageText = currentLang === 'es' ? 'Enviar un mensaje' : 'Send a mes
     </div>
     <div class="w-full text-center py-3 md:py-4 flex items-center justify-center flex-col px-4">
         <div class="flex items-center md:space-x-16 lg:space-x-24 flex-col md:flex-row">
-          <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt="" class="h-16 md:h-20 lg:h-24 w-auto -mt-4 transform rotate-180" /></div>
-          <div class="text-center text-xs sm:text-sm md:text-2xl leading-snug">{currentLang=='es' ? `Copyright ${new Date().getFullYear()} Zibas. Todos los derechos reservados.` : `Copyright ${new Date().getFullYear()} Zibas. All rights reserved.`}</div>
-          <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt="" class="h-16 md:h-20 lg:h-32 w-auto -mt-4 " /></div>
+          <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt={cmsImageAlt} class="h-16 md:h-20 lg:h-24 w-auto -mt-4 transform rotate-180" /></div>
+          <div class="text-center text-xs sm:text-sm md:text-2xl leading-snug">{copyright}</div>
+          <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt={cmsImageAlt} class="h-16 md:h-20 lg:h-32 w-auto -mt-4 " /></div>
         </div>
-      <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt="" class="h-16 md:h-20 lg:h-24 w-auto -mt-4 transform -rotate-45" /></div>
+      <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt={cmsImageAlt} class="h-16 md:h-20 lg:h-24 w-auto -mt-4 transform -rotate-45" /></div>
     </div>
     <!-- Chips decorativos (sin línea separadora superior) -->
     <div class="w-full border-t-0 mt-0 pt-0 pb-6 md:pb-8 px-4">
