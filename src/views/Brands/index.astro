@@ -30,15 +30,15 @@ try {
   homeAssets = t('home', { namespace: 'brands', locale: currentLang }) || [];
   
   // Cargar título y descripción
-  pageTitle = t('home.title', { namespace: 'brands' }) || 'Marcas';
-  pageDescription = t('home.description', { namespace: 'brands' }) || 'Nuestras marcas';
+  pageTitle = t('home.title', { namespace: 'brands' }) || t('meta.brands.title', { namespace: 'common' }) || '';
+  pageDescription = t('home.description', { namespace: 'brands' }) || t('meta.brands.description', { namespace: 'common' }) || '';
   
   isLoading = false;
 } catch (error) {
   console.error('Error al cargar datos de marcas:', error);
   brandsData = [];
-  pageTitle = currentLang === 'es' ? 'Marcas' : 'Brands';
-  pageDescription = currentLang === 'es' ? 'Nuestras marcas' : 'Our brands';
+  pageTitle = t('meta.brands.title', { namespace: 'common', locale: currentLang }) || '';
+  pageDescription = t('meta.brands.description', { namespace: 'common', locale: currentLang }) || '';
   loadError = true;
   isLoading = false;
 }
