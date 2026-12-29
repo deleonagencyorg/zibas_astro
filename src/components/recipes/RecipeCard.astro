@@ -2,7 +2,6 @@
 import LazyImage from '../common/LazyImage.astro';
 import { getLocale } from '../../i18n/i18n';
 import { localizeDifficulty } from '../../i18n/difficulty';
-import { labelsFor } from '../../i18n/uiLabels';
 
 interface Props {
   image: string;
@@ -48,7 +47,7 @@ const hasDifficulty = Boolean(difficultyLabel);
 <a 
   href={recipeLink}
   class="block group relative overflow-hidden rounded-[2rem] transition-all duration-300 ease-in-out h-[350px] md:h-[450px] hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(255,255,255,0.5)]"
-  aria-label={labelsFor(currentLocale).viewRecipeDetails(title)}
+  aria-label={`Ver detalle de ${title}`}
   data-video={hasVideo ? video!.trim() : ''}
   data-recipe-id={id}
 >

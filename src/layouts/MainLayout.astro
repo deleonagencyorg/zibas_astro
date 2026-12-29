@@ -13,8 +13,6 @@ import { getHeaderColors } from '../config/headerColors';
 import { ClientRouter } from 'astro:transitions';
 import "../styles/global.css";
 import { canonicalPath, hreflangAlternates, SITE } from '../utils/seo';
-import { getLocalePathMaps } from '../services/api/locale-maps';
-import { labelsFor, pageLocale } from '../i18n/uiLabels';
 
 export interface Props {
   title?: string;
@@ -35,8 +33,6 @@ const pathSegments = Astro.url.pathname.split('/');
 const langFromUrl = pathSegments[1] as Locale;
 const validLocales: Locale[] = ['es', 'en'];
 const currentLang = validLocales.includes(langFromUrl) ? langFromUrl : 'es';
-const labels = labelsFor(pageLocale(Astro.url.pathname));
-const pathMaps = await getLocalePathMaps();
 const commonTextsJson = JSON.stringify(getCurrentCommonTexts(currentLang)).replace(/</g, '\\u003c');
 // Obtener configuración de colores basada en la ruta actual
 const { pathname } = Astro.url;
@@ -49,7 +45,7 @@ const pageDescription = description?.trim()
     ? "Ziba's potato chips with authentic flavors. Explore products, recipes and news."
     : "Ziba's: hojuelas de papa fritas con sabores auténticos. Conoce productos, recetas y novedades.");
 const canonical = new URL(canonicalPath(pathname), SITE).href;
-const alternates = hreflangAlternates(pathname, pathMaps);
+const alternates = hreflangAlternates(pathname);
 const ogImage = image || 'https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-logo-3.webp';
 const ogLocale = currentLang === 'en' ? 'en_US' : 'es_HN';
 
@@ -82,7 +78,7 @@ if (headerColors) {
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
-    <link rel="describedby" href="/llms.txt" type="text/plain" title={labels.languageModelGuide} />
+    <link rel="describedby" href="/llms.txt" type="text/plain" title="Guía para modelos de lenguaje" />
     {alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.lang} href={new URL(alternate.path, SITE).href} />
     ))}

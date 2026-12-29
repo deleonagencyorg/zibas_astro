@@ -72,15 +72,14 @@ const dynamicOptions = {
     requestTypes: ['Para consumo propio', 'Pulpería', 'Mini Mercado', 'Abastecedor', 'Otros'],
     exportInterests: ['Quiero ser distribuidor', 'Deseo producto para consumo personal'],
     journalistAreas: ['Presidencia Ejecutiva', 'Mercadeo', 'Relaciones Corporativas'],
-    contactReason: ['Soy cliente', 'Quiero ser cliente', 'Exportaciones', 'Quiero ser proveedor', 'Enviar Hoja de vida', 'Soy Estudiante Universitario', 'Soy Periodista/ Medio de comunicación', 'Línea Ética YUMMIES', 'Soy un ganador', 'Otros'],
-    contactReasonLabels: ['Soy cliente', 'Quiero ser cliente', 'Exportaciones', 'Quiero ser proveedor', 'Enviar Hoja de vida', 'Soy Estudiante Universitario', 'Soy periodista / medio de comunicación', 'Línea Ética YUMMIES', 'Soy un ganador', 'Otros']
+    contactReason: ['Soy cliente', 'Quiero ser cliente', 'Exportaciones', 'Quiero ser proveedor', 'Enviar Hoja de vida', 'Soy Estudiante Universitario', 'Soy Periodista/ Medio de comunicación', 'Línea Ética YUMMIES', 'Soy un ganador', 'Otros']
   },
   en: {
     clientAreaOfInterest: ['Suggestions', 'Inquiries', 'Complaint'],
     requestTypes: ['For personal consumption', 'Small store', 'Mini Market', 'Supplier', 'Others'],
     exportInterests: ['I want to be a distributor', 'I want product for personal consumption'],
     journalistAreas: ['Executive Presidency', 'Marketing', 'Corporate Relations'],
-    contactReason: ['I am a client', 'I want to be a client', 'Exports', 'I want to be a supplier', 'Send Resume', 'I am a University Student', 'I am a Journalist/Media', 'YUMMIES Ethics Line', 'I am a winner', 'Others']
+    contactReason: ['I am a client', 'I want to be a client', 'Exports', 'I want to be a supplier', 'Send Resume', 'I am a University Student', 'I am a Journalist/Media', 'YUMMIES Ethics Line', '', 'Others']
   }
 };
 
@@ -140,8 +139,8 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
         <option value="">{contactReasonPlaceholder}</option>
         {locale === 'es' ? (
           // En español, mostrar todas las opciones incluido "Soy un ganador"
-          dynamicOptions.es.contactReason.map((reason, index) => (
-            <option value={reason}>{dynamicOptions.es.contactReasonLabels[index]}</option>
+          dynamicOptions.es.contactReason.map((reason) => (
+            <option value={reason}>{reason}</option>
           ))
         ) : (
           // En inglés, mostrar solo las opciones que tienen texto (filtrar vacías)
@@ -284,9 +283,6 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
   const fieldSelectClass = fieldInputClass + ' flex items-center';
 
   // Countries data
-  const countryLabels = locale === 'en'
-    ? { 'República Dominicana': 'Dominican Republic' }
-    : {};
   const countriesData = {
     'Guatemala': [
       'Guatemala', 'Alta Verapaz', 'Baja Verapaz', 'Chimaltenango', 'Chiquimula',
@@ -539,7 +535,7 @@ const textareaClass = 'w-full min-w-0 px-4 py-3 text-xs sm:text-sm md:text-base 
         Object.keys(countriesData).forEach(country => {
           const option = document.createElement('option');
           option.value = country;
-          option.textContent = countryLabels[country] || country;
+          option.textContent = country;
           countrySelect.appendChild(option);
         });
       }

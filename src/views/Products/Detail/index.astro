@@ -2,8 +2,7 @@
 import { productsOr, stockistsOr } from '../../../services/api/catalog';
 // src/views/Products/Detail/index.astro
 import { t } from '../../../i18n/i18n';
-import brandsEs from '../../../locales/es/brands.json';
-import brandsEn from '../../../locales/en/brands.json';
+import type { Locale } from '../../../i18n/i18n';
 import './styles.css';
 import { initProductDetail } from './scripts.js';
 import ProductsCarousel from '../../../components/common/ProductsCarousel/index.astro';
@@ -48,10 +47,15 @@ interface Product {
 const { currentLang, productId } = Astro.props;
 
 // Obtener datos desde traducciones
+const productsAssets = t('home', { namespace: 'products', locale: currentLang }) || {};
 const products = await productsOr(currentLang);
-const stockists = await stockistsOr(currentLang);
+const stockists = await stockistsOr(currentLang, t('stockist', { namespace: 'products', locale: currentLang as Locale }) || []);
 const product = products.find((item: Product) => item.id === productId);
-const brandsAssets = currentLang === 'en' ? brandsEn : brandsEs;
+const brandsAssets = t('', { namespace: 'brands', locale: currentLang }) || {};
+const newsAssets =  t('', { namespace: 'news', locale: currentLang }) || {};
+const brandsList = brandsAssets.brands || [];
+const zibasBrand = brandsList.find((brand: any) => brand.id === 'zibas');
+const zibasProducts = (zibasBrand?.products || []).filter((product: any) => product.id !== productId);
 
 // Si el producto no existe, lanzar error
 if (!product || Object.keys(product).length === 0) {
@@ -76,6 +80,8 @@ const safeProduct: Product = {
 
 // Nutrition data
 const nutrition = (product as any)?.nutrition ?? null;
+console.log('>>> producto:', product?.id);
+console.log('>>> nutrition:', JSON.stringify(nutrition));
 
 // Obtener todos los productos como un array
 const productsData = await productsOr(currentLang);
@@ -142,7 +148,7 @@ const productUrl = new URL(productPath, SITE).href;
         <h2 
           class="uppercase italic font-title lg:text-4xl text-xl  font-medium text-[${safeProduct.header_text_color}] py-4"
           style={{ color: safeProduct.header_text_color }}>
-          {currentLang === 'es' ? 'PRESENTACIONES' : 'SIZES'}
+          {currentLang === 'es' ? 'PRESENTACIONES' : 'PRESENTATIONS'}
         </h2>
         <p 
           class=" lg:text-3xl text-2xl italic font-text font-medium py-5"
@@ -200,7 +206,7 @@ const productUrl = new URL(productPath, SITE).href;
             <h2 
               class="uppercase italic font-title lg:text-4xl text-xl font-medium py-2"
               style={{ color: safeProduct.header_text_color }}>
-              {currentLang === 'es' ? 'DISPONIBLE EN' : 'AVAILABLE AT'}
+              {currentLang === 'es' ? productsAssets.product_available || 'DISPONIBLE EN' : 'AVAILABLE AT'}
             </h2>
             <div class="flex flex-wrap gap-4 my-4 mb-8">
               {stockists.map((stockist: Stockist) => (
@@ -237,7 +243,7 @@ const productUrl = new URL(productPath, SITE).href;
               {brandsAssets.home?.title}
             </h2>
             {brandsAssets.home?.subtitle && (
-              <h2 class="text-6xl md:text-9xl italic font-bold" style={`color: white`}>
+              <h2 class="text-6xl md:text-9xl italic font-bold mb-4" style={`color: white`}>
                 {brandsAssets.home?.subtitle}
               </h2>
             )}

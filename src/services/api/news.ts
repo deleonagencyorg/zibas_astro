@@ -27,7 +27,7 @@ export function getAllNews(locale: string = 'es'): Promise<CmsNewsItem[]> {
   const language = cmsLocale(locale);
   return cached(`news:${language}`, async () => {
     try {
-      return await getEvery<CmsNewsItem>(
+      return getEvery<CmsNewsItem>(
         'v1/news',
         withSiteFilter({ languageCode: language, isPublished: true })
       );

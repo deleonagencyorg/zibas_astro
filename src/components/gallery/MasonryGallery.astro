@@ -1,7 +1,5 @@
 ---
 import LazyImage from '../common/LazyImage.astro';
-import { labelsFor } from '../../i18n/uiLabels';
-import type { Locale } from '../../i18n/i18n';
 
 export interface GalleryItem {
   url: string;
@@ -14,7 +12,6 @@ export interface Props {
   title?: string;
   className?: string;
   mobileLimit?: number;
-  currentLang?: 'es' | 'en';
 }
 
 const {
@@ -23,15 +20,7 @@ const {
   title = '',
   className = '',
   mobileLimit = 0,
-  currentLang = 'es',
 } = Astro.props as Props;
-
-const labels = labelsFor((currentLang === 'en' ? 'en' : 'es') as Locale);
-const galleryLabels = {
-  close: labels.close,
-  prev: labels.previous,
-  next: labels.next,
-};
 
 
 const seen = new Set<string>();
@@ -45,12 +34,13 @@ const dedupedItems = items.filter((item) => {
 ---
 
 <section class={`w-full ${className}`} data-gallery-root data-mobile-limit={mobileLimit}>
+
   <div class="gallery-viewport">
     <div class="masonry-grid" data-masonry-grid style={`--masonry-columns: ${columns}`}>
       <div class="grid-sizer" aria-hidden="true"></div>
       {dedupedItems.map((item, idx) => (
         <div class="masonry-item">
-          <button class="block w-full text-left focus:outline-none" data-index={idx} aria-label={item.alt || ''}>
+          <button class="block w-full text-left focus:outline-none" data-index={idx} aria-label={item.alt || 'Abrir imagen'}>
             <LazyImage src={item.url} alt={item.alt || ''} class="w-full h-auto rounded-lg block" />
           </button>
         </div>
@@ -62,15 +52,15 @@ const dedupedItems = items.filter((item) => {
   <div id="gallery-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/80 p-4">
     <div class="relative w-full max-w-5xl">
       <!-- Close -->
-      <button id="gallery-close" class="absolute -top-2 -right-2 md:top-0 md:right-0 bg-white/90 hover:bg-white text-black rounded-full w-9 h-9 flex items-center justify-center shadow" aria-label={galleryLabels.close}>
+      <button id="gallery-close" class="absolute -top-2 -right-2 md:top-0 md:right-0 bg-white/90 hover:bg-white text-black rounded-full w-9 h-9 flex items-center justify-center shadow" aria-label="Cerrar">
         ✕
       </button>
       <!-- Prev -->
-      <button id="gallery-prev" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full w-10 h-10 flex items-center justify-center shadow" aria-label={galleryLabels.prev}>
+      <button id="gallery-prev" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full w-10 h-10 flex items-center justify-center shadow" aria-label="Anterior">
         ‹
       </button>
       <!-- Next -->
-      <button id="gallery-next" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full w-10 h-10 flex items-center justify-center shadow" aria-label={galleryLabels.next}>
+      <button id="gallery-next" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-black rounded-full w-10 h-10 flex items-center justify-center shadow" aria-label="Siguiente">
         ›
       </button>
       <!-- Image -->

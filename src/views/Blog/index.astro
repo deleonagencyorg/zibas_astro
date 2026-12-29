@@ -23,7 +23,6 @@ const pageTitle = currentLang === 'es' ? 'Noticias' : 'News';
 const pageDescription = currentLang === 'es' 
   ? 'Mantente al día con nuestras últimas noticias y artículos.' 
   : 'Stay updated with our latest news and articles.';
-const newsTitle = currentLang === 'es' ? 'NOVEDADES' : 'NEWS';
 
 const allPosts = blogPosts.map((post) => ({
   id: post.id,
@@ -63,8 +62,11 @@ const hasSectionPosts = leftThree.length > 0 || rightTwo.length > 0;
           <div class="absolute left-0 top-0 w-[100%] h-[100%] -z-10 pointer-events-none -ml-[250px]">
             <PixelGrid pixelSize={20} density={0.7} introDuration={800} loopInterval={1100} mutateAmount={50} background="none" />
           </div>
+          <h2 class="text-3xl md:text-4xl italic font-bold mt-0 mb-4 text-white relative z-10">
+            {currentLang==='es' ? 'ENTERATE DE TODO HOY CON NUESTRAS' : 'FIND OUT EVERYTHING TODAY WITH OUR'}
+          </h2>
           <h1 class="text-6xl md:text-9xl italic font-bold mt-0 mb-4 text-white relative z-10 flex items-center justify-center">
-            <span class="font-title pl-2 relative z-10">{newsTitle}</span>
+            <span class="font-title pl-2 relative z-10">{currentLang==='es' ? 'NOVEDADES' : 'NEWS'}</span>
           </h1>
         </div>
       </div>

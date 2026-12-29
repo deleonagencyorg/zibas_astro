@@ -51,7 +51,7 @@ function loadSection<T, R>(
     try {
       const response = await cmsClient.get<SectionResponse<T>>(
         endpoint,
-        withSiteFilter({ languageCode: language, page: 1, pageSize: 50, ...extra }),
+        withSiteFilter({ languageCode: language, ...extra }),
       );
       return (response.data ?? []).map(map);
     } catch (error) {

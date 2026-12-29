@@ -4,10 +4,9 @@ import DesktopNavbar from '../DesktopNavbar/index.astro';
 import MobileMenuButton from '../MobileMenuButton/index.astro';
 import LocalizedImage from '../LazyImage.astro';
 import MessageCarousel from '../MessageCarousel/index.astro';
-import { type Locale } from '../../../i18n/i18n';
+import { t, type Locale } from '../../../i18n/i18n';
 import { logos } from '../../../config/assets';
 import { getHeaderColors } from '../../../config/headerColors';
-import { getSiteInfo } from '../../../services/api/site';
 import './styles.css';
 
 export interface Props {
@@ -19,8 +18,6 @@ export interface Props {
 }
 
 const { currentLang, headerColors } = Astro.props;
-const site = await getSiteInfo();
-const logoAlt = site.name || logos.principal.alt || '';
 
 // Configuraciones
 const logosData = logos;
@@ -59,7 +56,10 @@ if (headerColors) {
   data-header-config={JSON.stringify(customHeaderConfig)}
 >
 {headerColorConfig.showMessageCarousel && <MessageCarousel currentLang={currentLang} />}
-
+  
+  <!-- Banner superior azul claro con mensaje -->
+  <!--{customHeaderConfig.showMessageCarousel && <MessageCarousel currentLang={currentLang} />}
+  
   <!-- Navbar principal - ocupa el 100% del ancho -->
   <div 
     class={`w-full bg-yellow`}
@@ -80,7 +80,7 @@ if (headerColors) {
         <a href={`/${currentLang}/`} class="flex-shrink-0">
           <LocalizedImage
             src={logosData.principal.url}
-            alt={logoAlt}
+            alt={logosData.principal.alt || "Ziba's Logo"}
             class="h-12 w-auto object-contain"
             loading="eager"
             width="120"

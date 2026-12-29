@@ -1,38 +1,50 @@
 ---
+// src/views/Brands/index.astro
 import LazyImage from '../../components/common/LazyImage.astro';
-import { t, getLocale } from '../../i18n/i18n';
+import { t } from '../../i18n/i18n';
+import type { Locale } from '../../i18n/i18n';
+import { getLocale } from '../../i18n/i18n';
+import BrandCardSkeleton from '../../components/brands/BrandCardSkeleton.astro';
+import SkeletonLoader from '../../components/common/SkeletonLoader.astro';
 import Breadcrumb from '../../components/common/Breadcrumb/Breadcrumb.astro';
 import CrownTitle from '../../components/common/CrownTitle/CrownTitle.astro';
 import FloatingChip from '../../components/common/FloatingChip/index.astro';
 import { fade } from 'astro:transitions';
-import { getAllBrands } from '../../services/api/brands';
-import { getAllProducts } from '../../services/api/products';
 import './styles.css';
 
 const currentLang = getLocale();
-const pageTitle = t('brands.home.title', { namespace: 'common', locale: currentLang }) || '';
-const buttonText = t('brands.home.text_button', { namespace: 'common', locale: currentLang }) || '';
-const [cmsBrands, products] = await Promise.all([
-  getAllBrands(currentLang),
-  getAllProducts(currentLang),
-]);
-const brandsData = cmsBrands.map((brand) => ({
-  id: brand.id,
-  slug: brand.slug,
-  logo: brand.logoUrl || '',
-  title: brand.name,
-  url: brand.link || '',
-  bgColor: brand.background || '',
-  products: products
-    .filter((product) => product.brandId === brand.id)
-    .map((product) => ({
-      id: product.id,
-      slug: product.slug,
-      title: product.name,
-      image: product.image,
-      imageMobile: product.imageMobile,
-    })),
-}));
+
+// Estado de carga para mostrar skeletons
+let isLoading = true;
+let loadError = false;
+
+// Intentar cargar datos con manejo de errores
+let brandsData = [];
+let pageTitle = '';
+let pageDescription = '';
+let homeAssets:any = [];
+
+try {
+  // Cargar datos de marcas
+  brandsData = t('brands', { namespace: 'brands', locale: currentLang }) || [];
+  homeAssets = t('home', { namespace: 'brands', locale: currentLang }) || [];
+  
+  // Cargar título y descripción
+  pageTitle = t('home.title', { namespace: 'brands' }) || 'Marcas';
+  pageDescription = t('home.description', { namespace: 'brands' }) || 'Nuestras marcas';
+  
+  isLoading = false;
+} catch (error) {
+  console.error('Error al cargar datos de marcas:', error);
+  brandsData = [];
+  pageTitle = currentLang === 'es' ? 'Marcas' : 'Brands';
+  pageDescription = currentLang === 'es' ? 'Nuestras marcas' : 'Our brands';
+  loadError = true;
+  isLoading = false;
+}
+
+// Número de skeletons a mostrar durante la carga
+const skeletonCount = 3;
 ---
 
 <div class="brands-container bg-white" transition:name="brands-container" transition:animate={fade({ duration: '0.5s' })}>
@@ -51,13 +63,22 @@ const brandsData = cmsBrands.map((brand) => ({
       </button>
       
       <div class="brands-icons-carousel overflow-x-auto hide-scrollbar bg-white" transition:name="brands-icons" transition:animate={fade({ duration: '0.6s' })}>
+        {isLoading ? (
           <div class="brands-icons-row flex items-center gap-4 py-4">
-            {brandsData.map((brand) => (
+            {Array(6).fill(0).map((_, i) => (
+              <div class="brand-icon-circle flex-shrink-0 bg-gray-100">
+                <SkeletonLoader width="64px" height="64px" circle={true} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="brands-icons-row flex items-center gap-4 py-4">
+            {brandsData.map((brand: any, index: number) => (
               <a 
                 href={`#${brand.slug}`} 
                 class="brand-icon-circle flex-shrink-0" 
                 style={`background-color: ${brand.bgColor || '#ffffff'}`}
-                aria-label={brand.title}
+                aria-label={`Ir a ${brand.title}`}
                 transition:name={`brand-icon-${brand.id}`}
                 transition:animate={fade({ duration: '0.5s' })}
               >
@@ -69,6 +90,7 @@ const brandsData = cmsBrands.map((brand) => ({
               </a>
             ))}
           </div>
+        )}
       </div>
       
       <button class="carousel-nav carousel-next absolute right-0 top-[60%] transform -translate-y-1/2 z-10 bg-white/80 rounded-full shadow-md w-12 h-12 flex items-center justify-center">
@@ -82,7 +104,21 @@ const brandsData = cmsBrands.map((brand) => ({
 
 <div class="container mx-auto px-4 mt-[-2rem]">
   <div class="brands-list" transition:name="brands-list" transition:animate={fade({ duration: '0.6s' })}>
-    {brandsData.map((brand, index) => (
+    {isLoading ? (
+      // Mostrar skeletons durante la carga
+      Array(skeletonCount).fill(0).map((_, i) => (
+        <div transition:name={`brand-skeleton-${i}`} transition:animate={fade({ duration: '0.4s' })}>
+          <BrandCardSkeleton />
+        </div>
+      ))
+    ) : loadError ? (
+      // Mostrar mensaje de error si falla la carga
+      <div class="error-message p-8 text-center bg-red-50 rounded-lg" transition:name="brands-error" transition:animate={fade({ duration: '0.5s' })}>
+        <p class="text-red-600 text-xl">No se pudieron cargar las marcas. Por favor, intenta de nuevo más tarde.</p>
+      </div>
+    ) : (
+      // Mostrar datos reales cuando estén disponibles
+      brandsData.map((brand: any, index: number) => (
         <div 
           id={brand.slug} 
           class="brand-card relative flex items-center mt-[-2rem]"
@@ -134,7 +170,7 @@ const brandsData = cmsBrands.map((brand) => ({
           
           <div class="container mx-auto px-4 py-8 relative">
             <div class="flex flex-col md:flex-row items-center justify-between">
-              <div id="info-brand" class={`${brand.products.length > 0 ? 'md:w-1/2' : 'w-full'} order-2 md:order-${index % 2 === 0 ? '1' : '2'} flex items-center justify-center`}>
+              <div id="info-brand" class={`md:w-1/2 order-2 md:order-${index % 2 === 0 ? '1' : '2'} flex items-center justify-center`}>
                 <div class="brand-logo-container relative">
                   {/* Desktop chip images positioned around the logo */}
                   {brand.imageChip1 && (
@@ -186,23 +222,23 @@ const brandsData = cmsBrands.map((brand) => ({
                       transition:name={`brand-image-${brand.id}`}
                       transition:animate={fade({ duration: '0.5s' })}
                     />
-                    {brand.url && brand.url !== '#' && buttonText ? (
+                    {!brand.url || brand.url === '#' ? null : (
                       <a 
                         href={brand.url}
                         class="inline-block bg-white border border-primary text-primary hover:bg-primary hover:text-white py-2 px-6 rounded-full transition-colors duration-300 mt-6"
                       >
-                        {buttonText}
+                        {homeAssets.textButton}
                       </a>
-                    ) : null}
+                    )}
                   </div>
                 </div>
               </div>
               
-              {brand.products.length > 0 && (
               <div id="product-image-brand" class={`md:w-1/2 order-1 md:order-${index % 2 === 0 ? '2' : '1'} mb-6 md:mb-0 flex items-center justify-center product-preview-container`}>
                 <div class="products-carousel" id={`products-carousel-${brand.id}`}>
                   <div class="products-carousel-inner">
-                      {brand.products.map((product, productIndex) => (
+                    {brand.products && brand.products.length > 0 ? (
+                      brand.products.map((product: any, productIndex: number) => (
                         <div class="product-slide" id={`${brand.id}-product-${productIndex}`} data-valid="true">
                           <LazyImage 
                           id={`product-${brand.id}-${productIndex}`}
@@ -213,7 +249,18 @@ const brandsData = cmsBrands.map((brand) => ({
                             onerror="this.parentNode.dataset.valid = 'false'; this.parentNode.style.display = 'none';"
                           />
                         </div>
-                      ))}
+                      ))
+                    ) : (
+                      <div class="product-slide" data-valid="true">
+                        <LazyImage 
+                          src={brand.imageProductPreview || brand.image} 
+                          alt={brand.title} 
+                          class="product-preview-image"
+                          transition:name={`brand-image-${brand.id}`}
+                          transition:animate={fade({ duration: '0.5s' })}
+                        />
+                      </div>
+                    )}
                   </div>
                   {brand.products && brand.products.length > 1 && (
                     <div class="products-carousel-nav">
@@ -261,13 +308,13 @@ const brandsData = cmsBrands.map((brand) => ({
                   )}
                 </div>
               </div>
-              )}
             </div>
           </div>
           
           <!-- Decorative elements like triangles and chips based on the reference image -->
         </div>
-    ))}
+      ))
+    )}
   </div> 
 </div>
 </div>

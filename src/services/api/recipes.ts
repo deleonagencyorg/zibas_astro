@@ -20,7 +20,6 @@ function mapRecipe(item: CMSRecipeRaw): Recipe {
   return {
     id: slug,
     cmsId: item.id,
-    order: item.order,
     slug,
     title: item.title,
     description: item.description || "",

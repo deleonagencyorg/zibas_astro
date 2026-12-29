@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "home": {
+      "title": "Ziba's | Hojuelas de papa – Vibra sin filtro",
+      "description": "Tus hojuelas de papa frita favoritas llegan con sabores naturalmente auténticos para todos los gustos."
+    },
+    "contact": {
+      "title": "Contacto",
+      "description": "Contáctanos para más información sobre nuestros productos y promociones."
+    },
+    "recipes": {
+      "title": "Recetas",
+      "description": "Descubre deliciosas recetas con Ziba's. Desde platos tradicionales hasta creaciones innovadoras."
+    },
+    "news": {
+      "title": "Noticias",
+      "description": "Mantente al día con las últimas noticias y eventos de Ziba's."
+    },
+    "products": {
+      "title": "Productos",
+      "description": "Descubre nuestra línea completa de productos Ziba's. Sabor auténtico para toda la familia."
+    },
+    "brands": {
+      "title": "Nuestras Marcas de Snacks",
+      "description": "Descubre Ziba's, Zambos, Ranchitas. Cada marca con sabores únicos y auténticos que conquistan Centroamérica."
+    },
+    "about_us": {
+      "title": "Nosotros - Historia y Valores",
+      "description": "Conoce la historia de Ziba's, empresa líder en snacks de Centroamérica desde 1990. Nuestra misión, valores y compromiso con la calidad."
+    },
+    "yummiesone": {
+      "title": "Ziba's One",
+      "description": "Descubre Ziba's One, nuestra nueva plataforma exclusiva para los verdaderos amantes de los snacks."
+    },
+    "zibas_creators": {
+      "title": "Ziba's Creators - Concurso de Creatividad",
+      "description": "Participa en el concurso de creatividad de Ziba's. Sube tu contenido en video, baile, música, arte, memes e inteligencia artificial y gana premios increíbles."
+    }
+  },
+  "social_media": {
+   "facebook": {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/zibaslatam/",
+      "alt": "Facebook de Ziba's",
+      "iconUrl": "https://snack.yummiespromociones.com/snacksyummies/facebook.svg"
+    },
+    "instagram": {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/zibaslatam",
+      "alt": "Instagram de Ziba's",
+      "iconUrl": "https://snack.yummiespromociones.com/snacksyummies/instagram.svg"
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@zibaslatam",
+      "alt": "TikTok de Ziba's",
+      "iconUrl": "https://snack.yummiespromociones.com/snacksyummies/tiktok.svg"
+    }
+  },
+  "cookie_consent": {
+    "title": "Uso de cookies",
+    "description": "Utilizamos cookies para mejorar tu experiencia en nuestro sitio web.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "preferences": "Preferencias"
+  },
+  "assets": {
+    "logo": "/images/es/logo.svg",
+    "hero": "/images/es/hero.jpg",
+    "slidermask": "https://snack.yummiespromociones.com/snacksyummies/BGHeader_1_.webp",
+    "slidermaskmobile": "https://snack.yummiespromociones.com/snacksyummies/bg-front-mobile_1_.webp",
+    "slider": [
+      {
+        "id": "slide1",
+        "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/BANNER-ZIBAS-01-1920X1080.webp",
+        "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/BANNER-ZIBAS-02-800X800.webp",
+        "alt": "Ziba's",
+        "type": "image",
+        "title": "",
+        "description": "",
+        "link": "#"
+      },
+      {
+        "id": "slide2",
+        "desktop": "/videos/zibas-novela-1080.webm",
+        "mobile": "/videos/zibas-novela-720.webm",
+        "preview": "/videos/zibas-novela-poster.webp",
+        "alt": "Ziba's, hojuelas de papa",
+        "title": "",
+        "description": "",
+        "link": "##"
+                }
+    ]
+  },
+  "menu_labels": {
+    "open_main_menu": "Abrir menú principal",
+    "explore": "Explorar"
+  },
+  "menu_items": [
+    {
+      "id": "products",
+      "text": "Productos",
+      "href": "/es/#products"
+    },
+    {
+      "id": "recipes",
+      "text": "Recetas",
+      "href": "/es/recetas/"
+    },
+    {
+      "id": "blog",
+      "text": "Blog",
+      "href": "/es/blog/"
+    },
+    {
+      "id": "contact",
+      "text": "Contacto",
+      "href": "/es/contacto/"
+    }
+   
+  ],
+  "about_us": {
+    "title": "Conoce Nuestra",
+    "subtitle": "Historia",
+    "content": [
+      "Las mejores papas en un solo lugar."
+    ]
+  },
+  "home": {
+    "meta": {
+      "title": " Ziba's - Disfruta tus Ziba's en todo momento",
+      "description": "Tus hojuelas de papa frita favoritas llegan con sabores naturalmente auténticos para todos los gustos."
+    },
+    "newsletter":{
+      "placeholder":"tucorreo@email.com",
+      "buttonText":"Suscribirse"
+    },
+    "socialmedia":{
+      "title":"Síguenos",
+      "tagtitle":"en redes",
+      "description":"Síguenos en nuestras redes sociales - Ziba's",
+      "newsletter":"Entérate de las noticias y promociones",
+      "instagramLinks":[
+        {
+          "url":"https://www.instagram.com/reel/DNT6raEoqzD/?igsh=MXJsdmh4YWxpMGZseA=="
+        },
+        {
+          "url":"https://www.instagram.com/reel/DNL-gGZOW09/?igsh=MTY4eDVzazc5YTliaA=="
+        },
+        {
+          "url":"https://www.instagram.com/reel/DNHd_ltM-pc/?igsh=OWpnamQ4Y3FmN3Vz"
+        },
+        {
+          "url":"https://www.instagram.com/reel/DNEaatBuSfZ/?igsh=MTZuZjgzZnZ4dzg0dw=="
+        }
+      ]
+    }
+  },
+  "footer": {
+    "main_text": "Ziba’s vibra sin filtro.",
+    "description": "Lo que te hace único no necesita presentación; se nota, se siente y se celebra. \n\nCada quien tiene su forma de vibrar y disfrutar a su manera. Para ese momento, tenemos un sabor que va contigo.\n\n ¡Muy tú, muy Ziba’s!.",
+    "choose": "Elige",
+    "follow_us": "Síguenos",
+    "contact_us": "Contáctanos",
+    "instagram_text": "Instagram",
+    "facebook_text": "Facebook",
+    "email": "ayudacliente@zibas.com",
+    "copyright": "Copyright 2025. Ziba's. Todos los derechos reservados.",
+    "privacy_policy_text": "Política de Privacidad",
+    "privacy_policy_url": "/es/politica-privacidad"
+  },
+  "messagetop":[
+    {
+      "id":"1",
+      "title":"🎄 ¡Noche de paz, risas de más y Ziba’s para los demás!  Vibra sin filtro.",
+      "link":""
+    },
+    {
+      "id":"2",
+      "title":"😏 ¿Película sin snack? Eso no existe. Ziba's al rescate 🍿",
+      "link":""
+    }
+  ],
+  "form_validation": {
+    "required": "Este campo es requerido",
+    "invalid_email": "Email inválido",
+    "password_min": "La contraseña debe tener al menos 8 caracteres",
+    "passwords_not_match": "Las contraseñas no coinciden"
+  },
+  "subscribe": {
+    "success": "¡Gracias por suscribirte!"
+  }
+}

@@ -1,14 +1,15 @@
 ---
 import { recipesOr } from '../../../services/api/catalog';
 // src/views/Recipes/Detail/index.astro
+import { getLocale } from '../../../i18n/i18n';
 import './styles.css';
 import RecipeCard from '../../../components/recipes/RecipeCard.astro';
 import RelatedRecipesCarousel from '../../../components/recipes/RelatedRecipesCarousel.astro';
 import Breadcrumb from '../../../components/common/Breadcrumb/Breadcrumb.astro';
 import LazyImage from '../../../components/common/LazyImage.astro';
+import { div } from 'framer-motion/m';
 import IngredientsCarousel from '../../../components/recipes/IngredientsCarousel.astro';
 import ShareModal from '../../../components/common/ShareModal.astro';
-import { labelsFor } from '../../../i18n/uiLabels';
 
 interface RecipeItem {
   id: string;
@@ -73,7 +74,7 @@ function formatTime(minutes: number): string {
 <div style="background-image: url('https://snack.yummiespromociones.com/SnacksyummiesAssets/bgcontactzibas.webp'); background-size: cover; background-position: center; background-repeat: no-repeat;" class="pb-0 overflow-hidden">
   <div class="w-full max-w-6xl mx-auto px-4 pt-4">
     <Breadcrumb 
-    bgColor="bg-transparent" textColor="text-white" hoverColor="hover:text-white" currentTitle={recipe.title} />
+    bgColor="bg-transparent" textColor="text-white" hoverColor="hover:text-white" />
   </div>
   <section id="hero" class="flex flex-col pt-8 md:pt-12 md:flex-row justify-center items-center pb-8" transition:animate="slide">
     <div class="w-full max-w-6xl flex flex-col md:flex-row items-center justify-center gap-8">
@@ -117,7 +118,7 @@ function formatTime(minutes: number): string {
                 type="button"
                 class="absolute inset-0 w-full h-full p-0 border-0 bg-transparent cursor-pointer z-20"
                 data-recipe-video={recipe.video.trim()}
-                aria-label={labelsFor(currentLang).watchVideo(recipe.title)}
+                aria-label={`Ver video de ${recipe.title}`}
               >
                 <LazyImage
                   src={recipe.image}

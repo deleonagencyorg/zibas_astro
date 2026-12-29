@@ -1,13 +1,11 @@
 ---
 import { productsOr } from '../../services/api/catalog';
-import { getLocale } from '../../i18n/i18n';
+import { t, getLocale } from '../../i18n/i18n';
 import ProductsCarousel from '../../components/common/ProductsCarousel/index.astro';
-import brandsEs from '../../locales/es/brands.json';
-import brandsEn from '../../locales/en/brands.json';
 
 const currentLang = getLocale();
 const products = await productsOr(currentLang);
-const brandsAssets = currentLang === 'en' ? brandsEn : brandsEs;
+const brandsAssets = t('', { namespace: 'brands', locale: currentLang }) || {};
 ---
 <section id="products" class="w-full py-4 bg-blue pt-16 pb-16" style="overflow: visible;">
   <div class="container mx-auto px-4">

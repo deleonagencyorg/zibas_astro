@@ -1,6 +1,4 @@
 ---
-import { labelsFor } from '../../../i18n/uiLabels';
-
 interface Product {
   id: string;
   slug: string;
@@ -36,7 +34,6 @@ const {
 } = Astro.props;
 
 const currentLang = Astro.url.pathname.split('/')[1] === 'es' ? 'es' : 'en';
-const productCarouselLabels = labelsFor(currentLang);
 
 const texts = {
   es: {
@@ -135,11 +132,11 @@ function hexToRgba(hex: string | undefined, alpha = 1) {
       </div>
       
       {showControls && (
-        <div class="swiper-button-next !text-white !bg-blue-500/80 !w-12 !h-12 !rounded-full hover:!bg-blue-600/90 transition-all duration-300 !border-2 !border-white/30 backdrop-blur-sm" role="button" tabindex="0" aria-label={productCarouselLabels.next}>
+        <div class="swiper-button-next !text-white !bg-blue-500/80 !w-12 !h-12 !rounded-full hover:!bg-blue-600/90 transition-all duration-300 !border-2 !border-white/30 backdrop-blur-sm" role="button" tabindex="0" aria-label="Siguiente">
         </div>
       )}
       {showControls && (
-        <div class="swiper-button-prev !text-white !bg-blue-500/80 !w-12 !h-12 !rounded-full hover:!bg-blue-600/90 transition-all duration-300 !border-2 !border-white/30 backdrop-blur-sm" role="button" tabindex="0" aria-label={productCarouselLabels.previous}>
+        <div class="swiper-button-prev !text-white !bg-blue-500/80 !w-12 !h-12 !rounded-full hover:!bg-blue-600/90 transition-all duration-300 !border-2 !border-white/30 backdrop-blur-sm" role="button" tabindex="0" aria-label="Anterior">
         </div>
       )}
     </div>

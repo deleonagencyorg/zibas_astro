@@ -1,10 +1,13 @@
 ---
 // src/views/Contact/index.astro
-import { getLocale } from '../../i18n/i18n';
+import { t, getLocale } from '../../i18n/i18n';
 import type { Locale } from '../../i18n/i18n';
 import MainLayout from '../../layouts/MainLayout.astro';
+import Breadcrumb from '../../components/common/Breadcrumb/Breadcrumb.astro';
+import LazyImage from '../../components/common/LazyImage.astro';
 import FormContact from '../../components/contact/FormContact.astro';
 import { getLegacyContact } from '../../services/api/contact';
+import { fade } from 'astro:transitions';
 
 // Importar estilos separados
 import './styles.css';
@@ -17,7 +20,7 @@ interface Props {
   headerColorConfig?: any;
 }
 
-const { currentLang } = Astro.props;
+const { currentLang, headerColorConfig } = Astro.props;
 
 const locale = currentLang || getLocale();
 
@@ -134,7 +137,7 @@ const headerColors = {
                       allowfullscreen="allowfullscreen"
                       aria-hidden="false"
                       style="width: 100%; height: 100%; border: 0;"
-                      title={location.name}
+                      title={`${location.name} Map`}
                     ></iframe>
                   </div>
                 ))}

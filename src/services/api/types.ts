@@ -135,7 +135,6 @@ export interface CMSBrandsResponse {
 
 export interface Recipe {
   cmsId?: string;
-  order?: number;
   'preview-image'?: string;
   type?: string;
   video?: string;
@@ -169,7 +168,6 @@ export interface Recipe {
 }
 
 export interface CMSRecipeRaw {
-  order?: number;
   preparationTime?: number;
   previewImage?: string;
   type?: string;

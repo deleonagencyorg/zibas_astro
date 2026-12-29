@@ -74,7 +74,6 @@ const SocialShare = ({
             url={url}
             quote={`${title}\n${description}`}
             hashtag={hashtags.length > 0 ? `#${hashtags[0]}` : undefined}
-            aria-label={labels.facebook}
           >
             <FacebookIcon size={iconSize} round={round} />
             {showLabels && <span className="block text-xs mt-1">{labels.facebook}</span>}

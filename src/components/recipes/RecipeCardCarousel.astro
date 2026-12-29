@@ -1,7 +1,6 @@
 ---
 import LazyImage from '../common/LazyImage.astro';
 import { getLocale } from '../../i18n/i18n';
-import { labelsFor } from '../../i18n/uiLabels';
 
 interface Props {
   image: string;
@@ -45,7 +44,7 @@ const hasVideo = Boolean(video?.trim());
   class="block group relative transition-all duration-500 ease-in-out w-full ${
     isMainCard ? 'md:w-[430px] md:h-[520px] lg:h-[562px]' : 'md:w-[280px] md:h-[520px] lg:h-[562px]'
   }"
-  aria-label={labelsFor(currentLocale).viewRecipeDetails(title)}
+  aria-label={`Ver detalle de ${title}`}
   data-video={hasVideo ? video!.trim() : ''}
   data-recipe-id={id}
 >

@@ -1,12 +1,11 @@
 ---
 import { menuOr } from '../../../services/api/catalog';
 import LanguageSwitcher from '../../i18n/LanguageSwitcher.astro';
-import { type Locale } from '../../../i18n/i18n';
-import { logos } from '../../../config/assets';
+import LocalizedImage from '../LazyImage.astro';
+import { t, type Locale } from '../../../i18n/i18n';
+import { socialMediaIconUrls, logos } from '../../../config/assets';
 import type { HeaderColorConfig } from '../../../config/headerColors';
 import SocialMediaIcons from '../SocialMediaIcons/index.astro';
-import { getNavigation } from '../../../services/api/navigation';
-import { getSiteInfo } from '../../../services/api/site';
 
 export interface Props {
   currentLang: Locale;
@@ -15,11 +14,13 @@ export interface Props {
 
 const { currentLang, headerColorConfig } = Astro.props;
 
-const menuItems = await menuOr(currentLang);
-const navigation = await getNavigation(currentLang);
-const site = await getSiteInfo();
-const closeMenuLabel = navigation.closeMenuLabel;
-const logoAlt = site.name || logos.principal.alt || '';
+// Obtener los datos de social media y menú desde las traducciones
+const socialMedia = t('social_media', { namespace: 'common', locale: currentLang }) as any;
+const menuItems = await menuOr(currentLang, t('menu_items', { namespace: 'common', locale: currentLang }) as any[]);
+
+// Traducciones
+const openMenuLabel = t('menu_labels.open_main_menu', { namespace: 'common', locale: currentLang }) || 'Open main menu';
+const closeMenuLabel = t('menu_labels.close_main_menu', { namespace: 'common', locale: currentLang }) || 'Close main menu';
 
 ---
 
@@ -28,7 +29,7 @@ const logoAlt = site.name || logos.principal.alt || '';
   <div class="container mx-auto px-4 py-8">
     <div class="flex justify-between items-center mb-8">
       <a href={`/${currentLang}/`} class="block">
-        <img src={logos.principal.url} alt={logoAlt} class="h-10 w-auto" />
+        <img src={logos.principal.url} alt={logos.principal.alt} class="h-10 w-auto" />
       </a>
       <button id="mobile-menu-close" type="button" class="text-white">
         <span class="sr-only">{closeMenuLabel}</span>
@@ -103,6 +104,27 @@ const logoAlt = site.name || logos.principal.alt || '';
         iconColor="white"
         centered={false} 
       />
+    </div>
+
+    <div class="mt-auto flex space-x-4">
+      {socialMedia && Object.entries(socialMedia).map(([key, social]) => {
+        const sm = social as { name: string; url: string; alt?: string; iconUrl?: string };
+        return (
+          <a href={sm.url} target="_blank" rel="noopener noreferrer" title={sm.name} class="text-white hover:text-gray-300">
+            <span class="sr-only">{sm.name}</span>
+            {sm.iconUrl && (
+              <LocalizedImage
+                assetKey={sm.iconUrl}
+                alt={sm.alt || sm.name}
+                class="h-6 w-6 filter invert"
+                width={24}
+                height={24}
+                loading="lazy"
+              />
+            )}
+          </a>
+        );
+      })}
     </div>
   </div>
 </div>

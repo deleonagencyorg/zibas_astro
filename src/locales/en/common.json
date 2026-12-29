@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "home": {
+      "title": "Ziba's | Potato chips – Vibe without a filter",
+      "description": "Your favorite potato chip flakes come with naturally authentic flavors for all tastes."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Contact us for more information about our products and promotions."
+    },
+    "recipes": {
+      "title": "Recipes",
+      "description": "Discover delicious recipes with Ziba's. From traditional dishes to innovative creations."
+    },
+    "news": {
+      "title": "News",
+      "description": "Stay up to date with the latest news and events from Ziba's."
+    },
+    "products": {
+      "title": "Products",
+      "description": "Discover our complete line of Ziba's products. Authentic flavor for the whole family."
+    },
+    "brands": {
+      "title": "Our Snack Brands",
+      "description": "Discover Ziba's, Zambos, Ranchitas. Each brand with unique and authentic flavors that conquer Central America."
+    },
+    "about_us": {
+      "title": "About Us - History and Values",
+      "description": "Learn about the history of Ziba's, a leading snack company in Central America since 1990. Our mission, values and commitment to quality."
+    },
+    "yummiesone": {
+      "title": "Ziba's One",
+      "description": "Discover Ziba's One, our new exclusive platform for true snack lovers."
+    }
+  },
+  "social_media": {
+   "facebook": {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/zibaslatam",
+      "alt": "Facebook de Ziba's",
+      "iconUrl": "https://snack.yummiespromociones.com/snacksyummies/facebook.svg"
+    },
+    "instagram": {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/zibaslatam",
+      "alt": "Instagram de Ziba's",
+      "iconUrl": "https://snack.yummiespromociones.com/snacksyummies/instagram.svg"
+    },
+    "tiktok": {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@zibaslatam",
+      "alt": "TikTok de Ziba's",
+      "iconUrl": "https://snack.yummiespromociones.com/snacksyummies/tiktok.svg"
+    }
+  },
+  "cookie_consent": {
+    "title": "Uso de cookies",
+    "description": "We use cookies to improve your experience on our website.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "preferences": "Preferences"
+  },
+  "assets": {
+    "logo": "/images/es/logo.svg",
+    "hero": "/images/es/hero.jpg",
+    "slidermask": "https://snack.yummiespromociones.com/snacksyummies/BGHeader_1_.webp",
+    "slidermaskmobile": "https://snack.yummiespromociones.com/snacksyummies/bg-front-mobile_1_.webp",
+    "slider": [
+      {
+        "id": "slide2",
+        "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/BANNER-ZIBAS-01-1920X1080.webp",
+        "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/BANNER-ZIBAS-02-800X800.webp",
+        "alt": "Ziba's",
+        "type": "image",
+        "title": "",
+        "description": "",
+        "link": "#"
+      }
+        
+     
+    ]
+  },
+  "menu_labels": {
+    "open_main_menu": "Abrir menú principal",
+    "explore": "Explorar"
+  },
+  "menu_items": [
+    {
+      "id": "products",
+      "text": "Products",
+      "href": "/en/#products"
+    },
+    {
+      "id": "recipes",
+      "text": "Recipes",
+      "href": "/en/recipes/"
+    },
+    {
+      "id": "contact",
+      "text": "Contact",
+      "href": "/en/contact/"
+    }
+   
+  ],
+  "about_us": {
+    "title": "Conoce Nuestra",
+    "subtitle": "Historia",
+    "content": [
+      "Las mejores papas en un solo lugar."
+    ]
+  },
+  "home": {
+    "meta": {
+      "title": "Vibe unfiltered",
+      "description": "Tus hojuelas de papa frita favoritas llegan con sabores naturalmente auténticos para todos los gustos."
+    },
+    "newsletter":{
+      "placeholder":"email@email.com",
+      "buttonText":"Subscribe"
+    },
+    "socialmedia":{
+      "title":"Follow us",
+      "tagtitle":"on social media",
+      "description":"Follow us on our social media - Snacks Yummies",
+      "newsletter":"Stay up to date with all our news and promotions",
+      "instagramLinks":[
+        {
+          "url":"https://www.instagram.com/reel/DLYiMsKtKon/?igsh=MXRza3ByZmlxbmtndw=="
+        },
+        {
+          "url":"https://www.instagram.com/reel/DLTEEQXvxkG/?igsh=MTQ4MzVkMnQxNWRrZA=="
+        },
+        {
+          "url":"https://www.instagram.com/reel/DKiDRYgtggB/?igsh=Ym9yNHdtbzJhczdi"
+        },
+        {
+          "url":"https://www.instagram.com/p/DKaTrbKRfmO/?igsh=bTIyMGd5Y3kxYzY0"
+        }
+      ]
+    }
+  },
+  "footer": {
+    "main_text": "Ziba's vibe without filters.",
+    "description": "What makes you unique doesn't need an introduction—it shows, it's felt, and it's celebrated. \n\nEveryone has their own way of vibing and enjoying life their way. \n For that moment, we've got a flavor that goes with you. \n\n Very you, very Ziba's!.",
+    "choose": "Choose",
+    "follow_us": "Follow us",
+    "contact_us": "Contact us",
+    "instagram_text": "Instagram",
+    "facebook_text": "Facebook",
+    "email": "ayudacliente@zibas.com",
+    "copyright": "Copyright 2025. Ziba's. All rights reserved.",
+    "privacy_policy_text": "Privacy Policy",
+    "privacy_policy_url": "/es/politica-privacidad"
+  },
+  "messagetop":[
+    {
+      "id":"1",
+      "title":"🎄 Silent night, extra laughs, and Ziba's for everyone else! Vibing with no filter.",
+      "link":""
+    },
+    {
+      "id":"2",
+      "title":"😏 A movie without a snack? That doesn't exist. Ziba's to the rescue 🍿",
+      "link":""
+    }
+  ],
+  "form_validation": {
+    "required": "This field is required",
+    "invalid_email": "Invalid email",
+    "password_min": "Password must be at least 8 characters",
+    "passwords_not_match": "Passwords do not match"
+  },
+  "subscribe": {
+    "success": "Thank you for subscribing!"
+  }
+}
