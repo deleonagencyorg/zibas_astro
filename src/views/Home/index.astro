@@ -1,24 +1,27 @@
 <!-- src/views/Home/index.astro -->
 ---
-import LazyImage from '../../components/common/LazyImage.astro';
-// Component Imports
 import VideoCarousel from '../../components/common/VideoCarousel/index.astro';
 import RecipesCarousel from "../../components/recipes/RecipesCarousel.astro";
 import ProductsCarousel from '../../components/common/ProductsCarousel/index.astro';
 import MasonryGallery from '../../components/gallery/MasonryGallery.astro';
 import PixelGrid from '../../components/atoms/PixelGrid.astro';
-import BlogCard from '../../components/blog/BlogCard.astro';
 
 
 // Style Imports
 import './styles.css';
 
 // i18n and Data Imports
-import { t, getLocale } from '../../i18n/i18n';
+import { getLocale } from '../../i18n/i18n';
 import { bannersOr, newsOr, productsOr } from '../../services/api/catalog';
 import { splitNewsSections } from '../../services/api/news';
 import { getGalleryImages } from '../../services/api/gallery';
-import { InstagramEmbed } from 'react-social-media-embed';
+import { labelsFor } from '../../i18n/uiLabels';
+import recipesEs from '../../locales/es/recipes.json';
+import recipesEn from '../../locales/en/recipes.json';
+import newsEs from '../../locales/es/news.json';
+import newsEn from '../../locales/en/news.json';
+import brandsEs from '../../locales/es/brands.json';
+import brandsEn from '../../locales/en/brands.json';
 
 
 
@@ -30,13 +33,12 @@ const { loading = false } = Astro.props;
 
 // Language and Data Setup
 const currentLang = getLocale();
-const homeAssets = t('home', { namespace: 'common', locale: currentLang }) || {};
-const recipesAssets = t('', { namespace: 'recipes', locale: currentLang }) || {};
+const homeLabels = labelsFor(currentLang);
+const recipesAssets = currentLang === 'en' ? recipesEn : recipesEs;
+const newsAssets = currentLang === 'en' ? newsEn : newsEs;
+const brandsAssets = currentLang === 'en' ? brandsEn : brandsEs;
 const galleryImages = await getGalleryImages(currentLang);
-const galleryTitle = t('title', { namespace: 'gallery', locale: currentLang }) || '';
-const aboutAssets = t('', { namespace: 'aboutus', locale: currentLang }) || {};
-const brandsAssets = t('', { namespace: 'brands', locale: currentLang }) || {};
-const newsAssets =  t('', { namespace: 'news', locale: currentLang }) || {};
+const recipesButton = recipesAssets.home?.view_more || (currentLang === 'es' ? 'Ver más recetas' : 'View All');
 const products = await productsOr(currentLang);
 const showProducts = Array.isArray(products) && products.length > 0;
 
@@ -59,7 +61,8 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
         slides={slides} 
         height="100vh" 
         mobileHeight="400px" 
-        showOverlay={true} 
+        showOverlay={true}
+        currentLang={currentLang}
       />
       <h1 class="pointer-events-none absolute inset-x-0 bottom-8 z-20 px-4 text-center text-3xl font-bold italic text-white drop-shadow-lg md:text-5xl">
         {currentLang === 'es'
@@ -114,7 +117,7 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
         )}
         <RecipesCarousel 
           title={recipesAssets.home?.title || 'DESCUBRE NUEVOS SABORES CON NUESTRAS'}
-          textButton={recipesAssets.home?.view_more || 'Ver Todas'}
+          textButton={recipesButton}
         />
       </div>
     </section>
@@ -127,9 +130,8 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
           <MasonryGallery 
             items={galleryImages}
             columns={3}
-            title={galleryTitle}
             className=""
-            client:load
+            currentLang={currentLang}
           />
         )}
       </div>
@@ -223,13 +225,13 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
                 </div>
               </div>
               <div class="flex justify-center items-center gap-4 mt-6">
-                <button class="news-carousel-prev bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label="Anterior">
+                <button class="news-carousel-prev bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label={homeLabels.previous}>
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
                 <div class="news-carousel-dots flex gap-2"></div>
-                <button class="news-carousel-next bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label="Siguiente">
+                <button class="news-carousel-next bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label={homeLabels.next}>
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                   </svg>
@@ -312,46 +314,6 @@ const oneDescription = newsAssets.home?.description || (currentLang === 'es' ? '
     )}
   </div> 
 </section>
-
-    <!-- Sección Abaout -->
-     <!--
-<section id="about" class="bg-red w-full py-12" transition:animate="slide">
-  <div class="container mx-auto px-4">
-    <div class="text-center mb-8">
-      {aboutAssets.title && (
-        <div class="text-center mb-16 relative z-20" >
-          <h2 class="text-3xl md:text-4xl italic font-bold mb-4 text-white">
-            {aboutAssets.title}
-          </h2>
-          {aboutAssets.subtitle && (
-            <h2 class="text-6xl md:text-9xl italic font-bold mb-4 text-white">
-              {aboutAssets.subtitle}
-            </h2>
-          )}
-        </div>
-      )}
-    </div>
-    <div class="flex flex-col md:flex-row items-center justify-center gap-8">
-      <div>
-        <h4 class="md:text-4xl text-lg font-bold text-white font-title">LOREM IPSUM DOLOR</h4>
-        <p class="text-white font-sans  text-xl leading-relaxed w-100%">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam nec metus vel ante bibendum finibus. Nullam nec metus vel ante bibendum finibus.</p>
-      </div>
-      <div>
-        <LazyImage src="https://snack.yummiespromociones.com/zibas/gallery16.webp" class="py-4" alt="Ziba's" />
-      </div>
-      <div>
-        <LazyImage src="https://snack.yummiespromociones.com/zibas/gallery15.webp" class="py-4" alt="Ziba's" />
-        <h4 class="md:text-4xl text-lg font-bold text-white font-title">LOREM IPSUM DOLOR</h4>
-        <p class="text-white font-sans text-xl  leading-relaxed w-100%">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam nec metus vel ante bibendum finibus. Nullam nec metus vel ante bibendum finibus.</p>
-      </div>
-    </div>
-  </div>
-</section> 
--->
-
-
-
-
 
   </main>
 

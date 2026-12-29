@@ -39,7 +39,6 @@ export async function getGalleryImages(locale: string = 'es'): Promise<GalleryIt
       }))
       .filter((item) => item.url);
 
-    console.log(`[CMS] Galería recibida: ${items.length} imágenes (${locale})`);
     return items;
   } catch (error) {
     console.error('[CMS Error al obtener galería:', error);

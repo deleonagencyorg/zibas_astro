@@ -1,13 +1,14 @@
 ---
 import { footerLabels, socialOf } from '../../../services/api/catalog';
-// src/components/common/Footer/index.astro
-import { t, type Locale } from '../../../i18n/i18n';
+import { type Locale } from '../../../i18n/i18n';
+import { labelsFor } from '../../../i18n/uiLabels';
 import { logos } from '../../../config/assets';
 import './styles.css';
 import Skeleton from './Skeleton.astro';
 import LazyImage from '../LazyImage.astro';
 import Flag from './Flag.astro';
-import { span } from 'framer-motion/m';
+import { getLegacyContact } from '../../../services/api/contact';
+import { getSiteInfo } from '../../../services/api/site';
 
 export interface Props {
   currentLang: Locale;
@@ -17,19 +18,46 @@ export interface Props {
 const { currentLang, loading = false } = Astro.props;
 const cmsFooter = await footerLabels(currentLang);
 const socialLinks = (await socialOf(currentLang)).filter((link) => Boolean(link.url));
-const pick = (remote, local) => (remote && String(remote).trim()) || local || '';
+const contact = await getLegacyContact(currentLang);
+const site = await getSiteInfo();
+const mainText = cmsFooter.mainText;
+const description = cmsFooter.description;
+const followUs = cmsFooter.followUs;
+const contactUs = cmsFooter.contactUs;
+const choose = cmsFooter.choose;
+const copyright = cmsFooter.copyright;
+const phonesTitle = (cmsFooter.contactTitle || '').trim();
+const logoAlt = site.name || logos.principal.alt || '';
 
-// Obtener textos del footer desde los archivos de traducción
-const mainText = pick(cmsFooter.mainText, t('footer.main_text', { namespace: 'common', locale: currentLang }));
-const description = pick(cmsFooter.description, t('footer.description', { namespace: 'common', locale: currentLang }));
-const followUs = pick(cmsFooter.followUs, t('footer.follow_us', { namespace: 'common', locale: currentLang }));
-const contactUs = pick(cmsFooter.contactUs, t('footer.contact_us', { namespace: 'common', locale: currentLang }));
-const choose = pick(cmsFooter.choose, t('footer.choose', { namespace: 'common', locale: currentLang }));
-
-// Contact page URL and button label
 const contactSlug = currentLang === 'es' ? 'contacto' : 'contact';
 const contactHref = `/${currentLang}/${contactSlug}`;
-const sendMessageText = currentLang === 'es' ? 'Enviar un mensaje' : 'Send a message';
+const sendMessageText = labelsFor(currentLang).sendMessage;
+const chipSrc = 'https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho%202.webp';
+
+const FLAG_BY_DIAL: Record<string, string> = {
+  '502': 'gt',
+  '503': 'sv',
+  '504': 'hn',
+  '505': 'ni',
+  '506': 'cr',
+  '809': 'do',
+  '829': 'do',
+  '849': 'do',
+};
+
+function flagCode(countryCode: string): string {
+  const digits = countryCode.replace(/\D/g, '');
+  if (FLAG_BY_DIAL[digits]) return FLAG_BY_DIAL[digits];
+  if (digits.startsWith('1') && digits.length >= 4) return FLAG_BY_DIAL[digits.slice(1, 4)] || 'do';
+  return digits;
+}
+
+const offices = Object.entries(contact?.offices.locations ?? {}).map(([countryCode, office]) => ({
+  countryCode,
+  flag: flagCode(countryCode),
+  label: office.tab || office.name,
+  phone: office.phones[0] || '',
+}));
 ---
 
 {loading ? (
@@ -53,7 +81,7 @@ const sendMessageText = currentLang === 'es' ? 'Enviar un mensaje' : 'Send a mes
         <a href={`/${currentLang}/`} >
             <LazyImage 
               src={logos.principal.url} 
-              alt={logos.principal.alt || 'Zibas Logo'} 
+              alt={logoAlt} 
               class="h-16 md:h-20 lg:h-24 w-auto -mt-4"
             />
         </a>
@@ -85,7 +113,6 @@ const sendMessageText = currentLang === 'es' ? 'Enviar un mensaje' : 'Send a mes
             </div>
           </div>
 
-          <!-- Contáctanos -->
           <div class="text-center md:text-start">
             <h3 class="font-title text-base md:text-xl font-bold mb-2 md:mb-3">
               {contactUs}
@@ -105,52 +132,28 @@ const sendMessageText = currentLang === 'es' ? 'Enviar un mensaje' : 'Send a mes
     </div>
     <div class="w-full text-center py-3 md:py-4 flex items-center justify-center flex-col px-4">
         <div class="flex items-center md:space-x-16 lg:space-x-24 flex-col md:flex-row">
-          <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt="Ziba's papas" class="h-16 md:h-20 lg:h-24 w-auto -mt-4 transform rotate-180" /></div>
-          <div class="text-center text-xs sm:text-sm md:text-2xl leading-snug">{currentLang=='es' ? `Copyright ${new Date().getFullYear()} Zibas. Todos los derechos reservados.` : `Copyright ${new Date().getFullYear()} Zibas. All rights reserved.`}</div>
-          <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt="Ziba's papas" class="h-16 md:h-20 lg:h-32 w-auto -mt-4 " /></div>
+          <div class="hidden md:block"><LazyImage src={chipSrc} alt="" decorative class="h-16 md:h-20 lg:h-24 w-auto -mt-4 transform rotate-180" /></div>
+          <div class="text-center text-xs sm:text-sm md:text-2xl leading-snug">{copyright}</div>
+          <div class="hidden md:block"><LazyImage src={chipSrc} alt="" decorative class="h-16 md:h-20 lg:h-32 w-auto -mt-4 " /></div>
         </div>
-      <div class="hidden md:block"><LazyImage src="https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas-derecho 2.webp" alt="Ziba's papas" class="h-16 md:h-20 lg:h-24 w-auto -mt-4 transform -rotate-45" /></div>
+      <div class="hidden md:block"><LazyImage src={chipSrc} alt="" decorative class="h-16 md:h-20 lg:h-24 w-auto -mt-4 transform -rotate-45" /></div>
     </div>
-    <!-- Chips decorativos (sin línea separadora superior) -->
     <div class="w-full border-t-0 mt-0 pt-0 pb-6 md:pb-8 px-4">
         <div class="">
-          <div class="text-center mb-3 md:mb-4">
-            <h3 class="text-white font-sans text-sm md:text-xl font-medium">DINANT - Contacto</h3>
-          </div>
+          {phonesTitle && (
+            <div class="text-center mb-3 md:mb-4">
+              <h3 class="text-white font-sans text-sm md:text-xl font-medium">{phonesTitle}</h3>
+            </div>
+          )}
           <div class="footer-phones-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3 md:gap-4 justify-items-center text-[11px] sm:text-sm md:text-base">
-            <!-- Guatemala -->
-            <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <Flag code="gt" label="Guatemala" />
-              <span>(+502) 2502-7050</span>
-            </div>
-            <!-- El Salvador -->
-            <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <Flag code="sv" label="El Salvador" />
-              <span>(+503) 2510-8300</span>
-            </div>
-            <!-- Costa Rica -->
-            <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <Flag code="cr" label="Costa Rica" />
-              <span>(+506) 2271-0665</span>
-            </div>
-            <!-- República Dominicana -->
-            <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <Flag code="do" label="República Dominicana" />
-              <span>(+001) 809-2731042</span>
-            </div>
-            <!-- Nicaragua -->
-            <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <Flag code="ni" label="Nicaragua" />
-              <span>(+505) 2255-7480</span>
-            </div>
-            <!-- Honduras -->
-            <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
-              <Flag code="hn" label="Honduras" />
-              <span>(+504) 2275-3370</span>
-            </div>
+            {offices.filter((office) => office.phone).map((office) => (
+              <div class="footer-phone-item flex items-center gap-1.5 whitespace-nowrap">
+                <Flag code={office.flag} label={office.label} />
+                <span>{office.phone}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
   </footer>
 )}
-

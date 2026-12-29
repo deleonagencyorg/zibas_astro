@@ -1,5 +1,6 @@
 ---
-import { getLocale, type Locale } from '../../i18n/i18n';
+import { getLocale } from '../../i18n/i18n';
+import { labelsFor } from '../../i18n/uiLabels';
 import SocialShare from './SocialShare.astro';
 
 interface Props {
@@ -19,6 +20,7 @@ interface Props {
 }
 
 const locale = getLocale(Astro.url);
+const labels = labelsFor(locale);
 const {
   id = 'shareModal',
   url,
@@ -42,7 +44,7 @@ const texts = {
     accept: acceptTextEs,
   },
   en: {
-    header: 'Share this recipe',
+    header: 'Share',
     helper: openTextEn,
     accept: acceptTextEn,
   }
@@ -55,7 +57,7 @@ const t = texts[(locale as 'es'|'en')] || texts.es;
   <div class="modal-backdrop fixed inset-0 bg-black/60"></div>
   <div class="bg-orange text-white rounded-lg p-6 md:p-8 max-w-lg mx-4 relative z-10 transform transition-all shadow-xl">
     <!-- Close X -->
-    <button type="button" class="modal-close absolute top-3 right-3 text-white hover:opacity-80" aria-label="Close">
+      <button type="button" class="modal-close absolute top-3 right-3 text-white hover:opacity-80" aria-label={labels.close}>
       <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
       </svg>

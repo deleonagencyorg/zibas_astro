@@ -2,9 +2,11 @@
 import { getAllRecipes } from '../../services/api/recipes';
 import RecipeCardCarousel from './RecipeCardCarousel.astro';
 import { getLocale } from '../../i18n/i18n';
+import { labelsFor } from '../../i18n/uiLabels';
 
 // Import all recipe files dynamically (use static glob and filter by lang)
 const currentLang = getLocale();
+const recipeCarouselLabels = labelsFor(currentLang);
 
 interface Recipe {
   id: string;
@@ -43,7 +45,7 @@ export interface Props {
 }
 
 const {
-  textButton = currentLang === 'es' ? 'Ver Todas' : 'View All',
+  textButton = currentLang === 'es' ? 'Ver más recetas' : 'View All',
   items
 } = Astro.props;
 
@@ -147,7 +149,7 @@ for (let i = 0; i < recipeItems.length; i += 1) {
 
         <!-- Controles de navegación mobile (flechas y puntos) -->
         <div class="flex justify-center items-center gap-4 mt-6">
-          <button class="carousel-prev bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label="Anterior" id="prevBtnMobile">
+          <button class="carousel-prev bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label={recipeCarouselLabels.previous} id="prevBtnMobile">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
@@ -155,7 +157,7 @@ for (let i = 0; i < recipeItems.length; i += 1) {
 
           <div class="carousel-dots-mobile flex gap-2"></div>
 
-          <button class="carousel-next bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label="Siguiente" id="nextBtnMobile">
+          <button class="carousel-next bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label={recipeCarouselLabels.next} id="nextBtnMobile">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
@@ -190,7 +192,7 @@ for (let i = 0; i < recipeItems.length; i += 1) {
       <!-- Controles de navegación desktop (flechas y puntos en la parte inferior) -->
       <div class="flex justify-center items-center gap-4 mt-8">
         <!-- Flecha anterior -->
-        <button class="carousel-prev bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label="Anterior" id="prevBtnDesktop">
+        <button class="carousel-prev bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label={recipeCarouselLabels.previous} id="prevBtnDesktop">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
@@ -200,7 +202,7 @@ for (let i = 0; i < recipeItems.length; i += 1) {
         <div class="carousel-dots-desktop flex gap-2"></div>
         
         <!-- Flecha siguiente -->
-        <button class="carousel-next bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label="Siguiente" id="nextBtnDesktop">
+        <button class="carousel-next bg-white text-brown p-2 rounded-full shadow-lg z-10" aria-label={recipeCarouselLabels.next} id="nextBtnDesktop">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
@@ -211,7 +213,7 @@ for (let i = 0; i < recipeItems.length; i += 1) {
     <!-- Botón "Ver Todas" - oculto cuando se proveen items -->
     {!providedMode && (
     <div class="flex justify-center mt-6 w-full px-4 md:px-0">
-      <a href={`/${currentLang === 'es' ? 'es/recetas' : 'en/recipes'}`} class="bg-yellow text-brown font-bold py-2 px-8 rounded-full hover:border-brown hover:border-2 hover:bg-brown hover:text-yellow transition-colors w-full md:w-auto text-center font-title text-2xl">
+      <a href={`/${currentLang === 'es' ? 'es/recetas' : 'en/recipes'}`} class="inline-flex items-center justify-center w-full md:w-auto border-2 border-brown text-brown py-3 px-6 rounded-full text-center text-sm md:text-base font-bold hover:bg-brown hover:text-white transition-colors">
         {textButton}
       </a>
     </div>

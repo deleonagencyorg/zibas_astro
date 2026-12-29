@@ -1,10 +1,11 @@
 ---
 import { menuOr } from '../../../services/api/catalog';
 import LanguageSwitcher from '../../i18n/LanguageSwitcher.astro';
-import { t, type Locale } from '../../../i18n/i18n';
+import { type Locale } from '../../../i18n/i18n';
 import { logos } from '../../../config/assets';
 import type { HeaderColorConfig } from '../../../config/headerColors';
 import SocialMediaIcons from '../SocialMediaIcons/index.astro';
+import { getSiteInfo } from '../../../services/api/site';
 
 export interface Props {
   currentLang: Locale;
@@ -17,9 +18,9 @@ const { currentLang, headerColorConfig } = Astro.props;
 const { pathname } = Astro.url;
 const currentPath = pathname;
 
-// Obtener los datos de social media y menú desde las traducciones
-const socialMedia = t('social_media', { namespace: 'common', locale: currentLang }) as any;
-const menuItems = await menuOr(currentLang, t('menu_items', { namespace: 'common', locale: currentLang }) as any[]);
+const menuItems = await menuOr(currentLang);
+const site = await getSiteInfo();
+const logoAlt = site.name || logos.principal.alt || '';
 ---
 
 <!-- Desktop Navigation -->
@@ -27,7 +28,7 @@ const menuItems = await menuOr(currentLang, t('menu_items', { namespace: 'common
   <!-- Logo -->
   <div class="flex-shrink-0">
     <a href={`/${currentLang}/`} class="block">
-      <img src={logos.principal.url} alt={logos.principal.alt} class="h-14 lg:h-16 xl:h-20 w-auto" />
+      <img src={logos.principal.url} alt={logoAlt} class="h-14 lg:h-16 xl:h-20 w-auto" />
     </a>
   </div>
 

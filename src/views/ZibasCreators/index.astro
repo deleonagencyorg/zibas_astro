@@ -1,9 +1,9 @@
 ---
 // src/views/ZibasCreators/index.astro
 import LazyImage from '../../components/common/LazyImage.astro';
-import { t } from '../../i18n/i18n';
 import type { Locale } from '../../i18n/i18n';
 import { getLocale } from '../../i18n/i18n';
+import { socialOf } from '../../services/api/catalog';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { logos } from '../../config/assets';
 import PixelGrid from '../../components/atoms/PixelGrid.astro';
@@ -42,7 +42,7 @@ const allJurors = countries.flatMap((country: any) =>
     countryName: country.name,
   }))
 );
-const socialMedia = t('social_media', { namespace: 'common', locale: currentLang as Locale }) as any;
+const instagram = (await socialOf(locale)).find((link) => link.platform === 'instagram');
 
 // Meta information
 const title = 'Ziba\'s Creators - Concurso de Creatividad';
@@ -459,7 +459,7 @@ try {
                         <div class="uppercase font-title font-black text-lg md:text-xl mb-4">Redes sociales:</div>
                         <div class="flex flex-col gap-4 items-center md:items-start">
                           <a href={person.instagramLink} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group">
-                            <LazyImage src={socialMedia?.instagram?.iconUrl} alt={socialMedia?.instagram?.alt || 'Instagram'} class="w-5 h-5 md:w-6 md:h-6" color='white' loading="lazy" />
+                            <LazyImage src={instagram?.iconUrl} alt={instagram?.alt || 'Instagram'} class="w-5 h-5 md:w-6 md:h-6" color='white' loading="lazy" />
                             <span class="font-title italic font-bold text-xl group-hover:underline">@{person.instagram}</span>
                           </a>
                         </div>

@@ -1,11 +1,10 @@
 ---
 import Layout from '../../layouts/MainLayout.astro';
 import { t } from '../../i18n/i18n';
-import { timelineOr } from '../../services/api/catalog';
+import { getAboutTimeline } from '../../services/api/sections';
 import type { Locale } from '../../i18n/i18n';
 import type { HeaderColorConfig } from '../../config/headerColors';
 import Breadcrumb from '../../components/common/Breadcrumb/Breadcrumb.astro';
-import { fade } from 'astro:transitions';
 import VideoHero from '../../components/common/VideoHero/VideoHero.astro';
 import LazyImage from '../../components/common/LazyImage.astro';
 
@@ -19,17 +18,16 @@ export interface Props {
 
 const { currentLang, headerColorConfig } = Astro.props;
 
-// Get translations from common.json
 const title = t('about_us.title', { namespace: 'common', locale: currentLang });
 const metaDescription = t('meta.about_us.description', { namespace: 'common', locale: currentLang });
 
-// Importar contenido específico de aboutus.json
-const aboutUsContent = await import(`../../locales/${currentLang}/aboutus.json`);
-const historyTitle = aboutUsContent.title;
-const historySubtitle = aboutUsContent.subtitle;
-const historyIntro = aboutUsContent.intro;
-const historyItems = await timelineOr(currentLang, aboutUsContent.items);
-const historyConclusion = aboutUsContent.conclusion;
+const historyTitle = t('about_us.title', { namespace: 'common', locale: currentLang });
+const historySubtitle = t('about_us.subtitle', { namespace: 'common', locale: currentLang });
+const historyItems = (await getAboutTimeline(currentLang)).map((item) => ({
+  year: item.year,
+  text: item.text,
+  image: item.imageUrl,
+}));
 
 // Video and image URLs for hero section
 const videoUrl = 'https://snack.yummiespromociones.com/SnacksyummiesAssets/YUMMIES_INSTITUCIONAL_1920X1080.webm';

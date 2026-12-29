@@ -1,10 +1,13 @@
 ---
 // src/components/common/YouTubeVideoModal.astro
+import { labelsFor, pageLocale } from '../../i18n/uiLabels';
+
 interface Props {
   modalId?: string;
 }
 
 const { modalId = 'youtube-video-modal' } = Astro.props;
+const closeVideoLabel = labelsFor(pageLocale(Astro.url.pathname)).closeVideo;
 ---
 
 <div
@@ -30,7 +33,7 @@ const { modalId = 'youtube-video-modal' } = Astro.props;
           type="button"
           id={`${modalId}-close`}
           class="absolute top-2 right-2 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-black/75 text-white shadow-lg transition-colors hover:bg-black/90"
-          aria-label="Cerrar video"
+          aria-label={closeVideoLabel}
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />

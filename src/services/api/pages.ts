@@ -95,7 +95,7 @@ export function getAllPages(locale: string = 'es'): Promise<CMSPage[]> {
   const language = cmsLocale(locale);
   return cached(`pages:${language}`, async () => {
     try {
-      return getEvery<CMSPage>(
+      return await getEvery<CMSPage>(
         'v1/pages',
         withSiteFilter({ languageCode: language, status: 'published' })
       );

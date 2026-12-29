@@ -1,6 +1,7 @@
 ---
 //src/components/blog/NewsCarousel.astro
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import { labelsFor } from '../../i18n/uiLabels';
 
 interface Item {
   id: string;
@@ -21,11 +22,12 @@ interface Props {
 }
 
 const { id = 'news-carousel', items = [], currentLang = 'es' } = Astro.props as Props;
+const newsLabels = labelsFor(currentLang === 'en' ? 'en' : 'es');
 
 const noContent = currentLang === 'es' ? 'No hay contenido disponible' : 'No content available';
 ---
 
-<div id={id} data-news-carousel data-lang={currentLang} class="w-full">
+<div id={id} data-news-carousel data-lang={currentLang} data-prev-label={newsLabels.previous} data-next-label={newsLabels.next} class="w-full">
   {items.length === 0 ? (
     <div class="w-full py-10 flex items-center justify-center">
       <p class="text-white text-center text-lg md:text-xl font-semibold">{noContent}</p>
@@ -38,11 +40,11 @@ const noContent = currentLang === 'es' ? 'No hay contenido disponible' : 'No con
       </div>
 
       <!-- Flechas DESKTOP (sobre los bordes del carousel) -->
-      <button data-prev aria-label="Prev"
+      <button data-prev aria-label={newsLabels.previous}
         class="news-arrow hidden md:inline-flex absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 z-20">
         <i class="fa-solid fa-arrow-left"></i>
       </button>
-      <button data-next aria-label="Next"
+      <button data-next aria-label={newsLabels.next}
         class="news-arrow hidden md:inline-flex absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 z-20">
         <i class="fa-solid fa-arrow-right"></i>
       </button>
@@ -52,7 +54,7 @@ const noContent = currentLang === 'es' ? 'No hay contenido disponible' : 'No con
       </div>
 
       <!-- Provide initial items as JSON for reliable init -->
-      <script type="application/json" data-items>{JSON.stringify(items)}</script>
+      <script type="application/json" data-items set:html={JSON.stringify(items).replace(/</g, '\\u003c')} />
     </div>
   )}
 </div>
@@ -117,6 +119,8 @@ const noContent = currentLang === 'es' ? 'No hay contenido disponible' : 'No con
     const langAttr = root.getAttribute('data-lang') || '';
     const lang = (currentLang && typeof currentLang === 'string' && currentLang) || langAttr || (location.pathname.split('/')[1] || 'es');
     const readMore = lang === 'es' ? 'Leer más' : 'Read more';
+    const prevLabel = root.getAttribute('data-prev-label') || '';
+    const nextLabel = root.getAttribute('data-next-label') || '';
     const fallbackImg = 'https://snack.yummiespromociones.com/SnacksyummiesAssets/zibas_1920x1080.webp';
 
     if (!data.length && itemsScript && itemsScript.textContent) {
@@ -152,10 +156,10 @@ const noContent = currentLang === 'es' ? 'No hay contenido disponible' : 'No con
                   class="absolute inset-0 w-full h-full object-cover transform transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" />
               </a>
               <!-- Flechas MOBILE sobre la imagen -->
-              <button data-prev aria-label="Prev" class="news-arrow is-mobile inline-flex md:hidden absolute left-1 top-1/2 -translate-y-1/2 z-20">
+              <button data-prev aria-label="${prevLabel}" class="news-arrow is-mobile inline-flex md:hidden absolute left-1 top-1/2 -translate-y-1/2 z-20">
                 <i class="fa-solid fa-arrow-left"></i>
               </button>
-              <button data-next aria-label="Next" class="news-arrow is-mobile inline-flex md:hidden absolute right-1 top-1/2 -translate-y-1/2 z-20">
+              <button data-next aria-label="${nextLabel}" class="news-arrow is-mobile inline-flex md:hidden absolute right-1 top-1/2 -translate-y-1/2 z-20">
                 <i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>

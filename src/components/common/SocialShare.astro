@@ -1,5 +1,6 @@
 ---
 import SocialShareReact from './SocialShare.jsx';
+import { labelsFor, pageLocale } from '../../i18n/uiLabels';
 
 interface Props {
   url?: string;
@@ -35,23 +36,13 @@ const {
 // Si no se proporciona una URL, construir la URL completa con el site de producción
 const shareUrl = url || new URL(Astro.url.pathname, Astro.site || 'https://zibaspapas.com').href;
 
-// Determinar el idioma actual basado en la URL
-const currentLang = Astro.url.pathname.split('/')[1] || 'es';
-
-// Configurar etiquetas predeterminadas según el idioma
+const ui = labelsFor(pageLocale(Astro.url.pathname));
 const defaultLabels = {
-  es: {
-    facebook: 'Facebook',
-    instagram: 'Instagram',
-  },
-  en: {
-    facebook: 'Facebook',
-    instagram: 'Instagram',
-  }
+  facebook: ui.shareOnFacebook,
+  instagram: ui.shareOnInstagram,
 };
 
-// Usar etiquetas proporcionadas o las predeterminadas según el idioma
-const finalLabels = labels || defaultLabels[currentLang as 'es' | 'en'];
+const finalLabels = labels || defaultLabels;
 ---
 
 <SocialShareReact

@@ -1,5 +1,6 @@
 ---
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import { labelsFor } from '../../i18n/uiLabels';
 
 interface MediaItem {
   type: 'image' | 'video';
@@ -15,6 +16,8 @@ interface Props {
   id?: string;
 }
 
+const mediaLang = Astro.url.pathname.split('/')[1] === 'en' ? 'en' : 'es';
+const mediaLabels = labelsFor(mediaLang);
 const { 
   items = [], 
   aspectRatio = "9/16", 
@@ -65,10 +68,10 @@ const hasMultipleItems = items.length > 1;
   <!-- Flechas de navegación (solo si hay más de 1 item) -->
   {hasMultipleItems && (
     <>
-      <button data-prev class="media-arrow left-3" aria-label="Anterior">
+      <button data-prev class="media-arrow left-3" aria-label={mediaLabels.previous}>
         <i class="fa-solid fa-arrow-left"></i>
       </button>
-      <button data-next class="media-arrow right-3" aria-label="Siguiente">
+      <button data-next class="media-arrow right-3" aria-label={mediaLabels.next}>
         <i class="fa-solid fa-arrow-right"></i>
       </button>
     </>

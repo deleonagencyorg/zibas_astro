@@ -1,5 +1,6 @@
 ---
 import CardIngredient from './CardIngredient.astro';
+import { labelsFor } from '../../i18n/uiLabels';
 
 export interface IngredientItem {
   icon?: string | null;
@@ -11,6 +12,8 @@ export interface Props {
 }
 
 const { items = [] } = Astro.props as Props;
+const ingredientLang = Astro.url.pathname.split('/')[1] === 'en' ? 'en' : 'es';
+const ingredientLabels = labelsFor(ingredientLang);
 ---
 
 {items.length === 0 ? (
@@ -45,10 +48,10 @@ const { items = [] } = Astro.props as Props;
 
     <!-- Bottom controls (both breakpoints) -->
     <div class="mt-4 flex items-center justify-center gap-3">
-      <button id="ingPrev" class="flex items-center justify-center bg-white/90 hover:bg-white text-brown w-10 h-10 rounded-full shadow" aria-label="Prev">
+      <button id="ingPrev" class="flex items-center justify-center bg-white/90 hover:bg-white text-brown w-10 h-10 rounded-full shadow" aria-label={ingredientLabels.previous}>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
       </button>
-      <button id="ingNext" class="flex items-center justify-center bg-white/90 hover:bg-white text-brown w-10 h-10 rounded-full shadow" aria-label="Next">
+      <button id="ingNext" class="flex items-center justify-center bg-white/90 hover:bg-white text-brown w-10 h-10 rounded-full shadow" aria-label={ingredientLabels.next}>
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
